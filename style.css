@@ -485,6 +485,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .s1 { animation: float-deep 8s ease-in-out infinite; }
 .s2 { animation: float-deep 9s -3s ease-in-out infinite; }
 @keyframes float-deep { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* På mobil/surfplatta: håll den bakre skärmen innanför kanten */
+@media (max-width: 899px) { .s1 { left: 0; } }
 @media (max-width: 520px) { .s2 { display: none; } .s1 { top: -10%; } }
 @media (prefers-reduced-motion: reduce) {
   .hero::after, .s1, .s2 { animation: none; }
@@ -606,3 +608,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .graph path { stroke-dashoffset: 0; }
 }
 
+
+/* Skydd mot 1 px sidoscroll på mycket små telefoner (avrundning i rutnätet).
+   "clip" påverkar inte den klistrade menyn högst upp. */
+html, body { overflow-x: clip; }
+
+/* Loggan på en rad även på mycket små telefoner */
+.logo { white-space: nowrap; }
+@media (max-width: 360px) { .logo { font-size: 1rem; gap: .45rem; } .logo img { width: 28px; height: 28px; } .nav { gap: .6rem; } }
