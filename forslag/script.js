@@ -320,3 +320,15 @@ if (shot && bar && back1 && back2 && mob && !calm) {
     busy = true; try { await next(); } finally { busy = false; }
   }, 5200);
 }
+
+/* 10. BENTO-TJÄNSTER: kanten lyser svagt där musen är (bara med mus, inte vid "minska rörelse") */
+if (fine && !calm) {
+  document.querySelectorAll(".bx").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--x", e.clientX - r.left + "px");
+      b.style.setProperty("--y", e.clientY - r.top + "px");
+    });
+  });
+}
+

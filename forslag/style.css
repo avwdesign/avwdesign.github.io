@@ -562,6 +562,50 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .devices img.ghost { position: absolute; z-index: auto; margin: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
 .devices img.ghost.in { opacity: 1; }
 
+/* =========================================================
+   19. BENTO-TJÄNSTER (2026-12-12): rutor i olika storlek med små levande
+   illustrationer. Lugnt tempo. Kanten lyser svagt där musen är (script.js).
+   ========================================================= */
+.bento{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.bento{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto}.b1{grid-row:span 2}.b4{grid-column:span 2}}
+.bx{position:relative;border-radius:18px;padding:1.6rem;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);overflow:hidden;isolation:isolate}
+/* kant som lyser där musen är (Linear-stil) */
+.bx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(260px circle at var(--x,30%) var(--y,0%),rgba(255,154,77,.9),rgba(168,85,247,.5) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35;transition:opacity .4s}
+.bx:hover::before{opacity:.8}
+.bx::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--x,30%) var(--y,0%),rgba(228,87,46,.10),transparent 60%)}
+.bx .num{display:inline-block;font:600 .74rem var(--mono);color:var(--accent-2);padding:.15rem .45rem;border:1px solid rgba(255,154,77,.3);border-radius:6px;margin-bottom:1rem}
+.bx h3{color:#fff;margin-bottom:.45rem}.bx p{color:var(--on-dark-muted);font-size:.95rem;max-width:34ch}
+.viz{margin-top:1.4rem;border-radius:12px;background:rgba(5,8,22,.6);border:1px solid rgba(255,255,255,.07);padding:1rem;font-family:var(--mono);font-size:.7rem;color:var(--on-dark-muted)}
+/* 01: sidan byggs upp block för block */
+.wire{display:grid;gap:8px}.wire i{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,rgba(255,154,77,.55),rgba(168,85,247,.45));opacity:0;transform:translateY(6px);animation:build 10s infinite}
+.wire i:nth-child(1){width:40%;height:10px}.wire i:nth-child(2){width:85%;height:26px;animation-delay:.4s}.wire i:nth-child(3){width:60%;animation-delay:.8s}
+.wire .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wire .row i{height:54px;width:auto;animation-delay:1.2s}.wire .row i:nth-child(2){animation-delay:1.4s}.wire .row i:nth-child(3){animation-delay:1.6s}
+.wire i.btnx{width:28%;height:18px;background:#e4572e;animation-delay:2s}
+@keyframes build{0%,5%{opacity:0;transform:translateY(6px)}15%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+.b1{display:flex;flex-direction:column}.b1 .num{align-self:flex-start}.b1 .viz{flex:1;display:flex;flex-direction:column;justify-content:center}.b1 .wire i:nth-child(2){height:40px}.b1 .wire .row i{height:80px}
+.term{margin-top:1.2rem;color:#34d27d}.term b{color:var(--on-dark)}
+/* 02: kalender där en tid blir bokad */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cal span{height:26px;border-radius:6px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:.62rem}
+.cal .pick{animation:pick 9s infinite}@keyframes pick{0%,35%{background:rgba(255,255,255,.05);color:inherit}45%,100%{background:#e4572e;color:#fff;box-shadow:0 0 16px rgba(228,87,46,.6)}}
+.toast{margin-top:.8rem;display:flex;gap:.5rem;align-items:center;color:var(--on-dark);animation:toast 9s infinite}.toast:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d27d;box-shadow:0 0 8px #34d27d}
+@keyframes toast{0%,45%{opacity:0;transform:translateY(6px)}55%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* 03: sökning som skrivs in */
+.search{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;border-radius:999px;background:rgba(255,255,255,.06);color:var(--on-dark)}
+.search span{overflow:hidden;white-space:nowrap;border-right:2px solid var(--accent-2);width:0;animation:type 9s steps(19) infinite}
+@keyframes type{0%{width:0}40%,100%{width:19.5ch}}
+.res{margin-top:.7rem;padding:.6rem .7rem;border-radius:8px;border:1px solid rgba(255,154,77,.35);background:rgba(255,154,77,.06);animation:toast 9s infinite}.res b{display:block;color:#8ab4ff;font-family:var(--sans);font-size:.8rem}
+/* 04: drifttid-graf som ritas */
+.graph{display:flex;gap:1.2rem;align-items:center}.graph svg{flex:1;height:70px}
+.graph path{fill:none;stroke:url(#gg);stroke-width:2.5;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 10s infinite}
+@keyframes draw{0%{stroke-dashoffset:600}50%,100%{stroke-dashoffset:0}}
+.kpi{display:grid;gap:.4rem;white-space:nowrap}.kpi b{color:#34d27d;font-size:.95rem}
+@media (prefers-reduced-motion: reduce) {
+  .wire i, .cal .pick, .toast, .res, .search span, .graph path { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .cal .pick { background: #e4572e; color: #fff; }
+  .search span { width: 19.5ch; }
+  .graph path { stroke-dashoffset: 0; }
+}
+
 
 /* ===== FÖRSLAGSKOPIA (inte live) ===== */
 
@@ -609,8 +653,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 [data-c="on"] .r2::before {background:#e9d5ff;box-shadow:0 0 14px 4px rgba(168,85,247,.8)}[data-c="on"] .r3::before {display:none}
 [data-c="on"] .glass .chips {transform:none}[data-c="on"] .glass .c1 {left:-4%;top:20%}[data-c="on"] .glass .c2 {left:4%;bottom:10%}[data-c="on"] .glass .c3 {right:-2%;top:6%}
 .glass{display:none}[data-c="on"] .glass{display:block}[data-c="on"] .devices{display:none}
- nedan. -->
-<style>
+
 .bento{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:900px){.bento{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto}.b1{grid-row:span 2}.b4{grid-column:span 2}}
 .bx{position:relative;border-radius:18px;padding:1.6rem;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);overflow:hidden;isolation:isolate}
