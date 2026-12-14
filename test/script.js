@@ -35,44 +35,197 @@ const io = new IntersectionObserver((entries) => entries.forEach((en) => {
 }), { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach((s) => io.observe(s));
 
-/* 3. Skärmarna i heron byter demosida lugnt (tona över, aldrig en tom ruta) */
-const SITES = [
-  ["norrby-bilservice", "norrby-mobil", "norrby-bilservice"],
-  ["sodra-ik", "sodra-mobil", "sodra-ik"],
-  ["ryden-bygg", "ryden-mobil", "ryden-bygg"],
-  ["urban-cuts", "urban-mobil", "urbancuts"],
-  ["tassbo-hunddagis", "tassbo-mobil", "tassbo-hunddagis"],
-  ["vvskungarna", "vvs-mobil", "vvskungarna"]
-];
-const IMG = SV ? "../../images/" : "../images/";
-function swap(screen, src) {
-  const imgs = screen.querySelectorAll("img");
-  const front = [...imgs].find((i) => !i.classList.contains("out")), back = front === imgs[0] ? imgs[1] : imgs[0];
-  const pre = new Image();
-  pre.onload = () => { back.src = src; requestAnimationFrame(() => { back.classList.remove("out"); front.classList.add("out"); }); };
-  pre.src = src;
-}
-const bScreen = $(".browser .screen"), pScreen = $(".phone .screen"), url = $(".bar em"), cap = $("#shot-link");
-if (bScreen && !calm) {
-  let n = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    n = (n + 1) % SITES.length;
-    const [d, m, path] = SITES[n];
-    swap(bScreen, IMG + d + ".jpg");
-    swap(pScreen, IMG + SITES[(n + 3) % SITES.length][1] + ".jpg"); // mobilen visar en annan sida än datorn
-    url.textContent = "avwdesign.github.io/" + path;
-    if (cap) cap.href = "https://avwdesign.github.io/" + path + "/";
-  }, 6500);
+/* 3. HERO-EFFEKTER från huvudsidan (7–9 där) */
+/* 7. HERO-EFFEKTER: ljuskägla som följer musen och lätt 3D-lutning.
+   Bara på datorer med mus, och aldrig om besökaren har valt "minska rörelse". */
+const hero = $(".hero");
+const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+if (hero && fine && !calm) {
+  const devices = $(".devices");
+  let raf = 0;
+  hero.addEventListener("pointermove", (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty("--mx", x + "px");
+      hero.style.setProperty("--my", y + "px");
+      hero.style.setProperty("--fx-on", "1");
+      if (devices) {
+        const d = devices.getBoundingClientRect();
+        const nx = (e.clientX - (d.left + d.width / 2)) / r.width;   // ca -0.5 … 0.5
+        const ny = (e.clientY - (d.top + d.height / 2)) / r.height;
+        devices.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
+        devices.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
+      }
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--fx-on", "0");
+    if (devices) { devices.style.setProperty("--rx", "0deg"); devices.style.setProperty("--ry", "0deg"); }
+  });
 }
 
+
+/* 8. PARTIKELNÄT i heron: prickar som rör sig och binds ihop med linjer,
+   och dras mot muspekaren. Pausas när heron inte syns eller fliken är dold.
+   Vid "minska rörelse" ritas en stilla bild. */
+const fxBox = $(".hero-fx");
+if (hero && fxBox) {
+  const cv = document.createElement("canvas");
+  cv.className = "hero-net";
+  fxBox.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, pts = [], mouse = null, onScreen = true, running = false;
+
+  const build = () => {
+    const r = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(85, Math.max(28, (W * H) / 15000)));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+    }));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const L = 140;
+    for (const p of pts) {
+      if (!calm) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        if (mouse) { // dras svagt mot musen
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < 220 && d > 1) { p.x += dx / d * 0.35; p.y += dy / d * 0.35; }
+        }
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) {
+          ctx.strokeStyle = "rgba(255,154,77," + ((1 - d / L) * 0.32).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (d < 200) {
+          ctx.strokeStyle = "rgba(255,190,140," + ((1 - d / 200) * 0.6).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(255,214,180,.75)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+
+  const loop = () => {
+    if (!onScreen || document.hidden || calm) { running = false; return; }
+    draw();
+    requestAnimationFrame(loop);
+  };
+  const start = () => { if (!running && !calm) { running = true; requestAnimationFrame(loop); } };
+
+  build(); draw(); start();
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 200); });
+  document.addEventListener("visibilitychange", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; start(); }).observe(hero);
+  }
+  if (fine) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    hero.addEventListener("pointerleave", () => { mouse = null; });
+  }
+}
+
+/* 9. SKÄRMARNA I HERON visar mina fem demosidor i tur och ordning.
+   Fyra skärmar (webbläsaren, två bakre kort och mobilen) tar var sin plats
+   i en rullande kö, så samma sida syns aldrig på två skärmar samtidigt.
+   Adressen "skrivs" in i webbläsaren. Stängs av vid "minska rörelse". */
+const shot = $(".hero .browser img");
+const bar = $(".hero .browser-bar em");
+const back1 = $(".hero .s1 img");
+const back2 = $(".hero .s2 img");
+const mob = $(".hero .phone img");
+if (shot && bar && back1 && back2 && mob && !calm) {
+  const dir = shot.getAttribute("src").replace(/[^/]*$/, "");
+  // [adress, datorbild, mobilbild, namn, beskrivning]
+  const sites = [
+    ["norrby-bilservice", "norrby-bilservice.jpg", "norrby-mobil.jpg", "Norrby Bilservice", SV ? "startsida med bokning via registreringsnummer" : "home page with booking by licence plate"],
+    ["sodra-ik", "sodra-ik.jpg", "sodra-mobil.jpg", "Södra IK", SV ? "röd startsida för en fotbollsförening" : "red home page for a football club"],
+    ["ryden-bygg", "ryden-bygg.jpg", "ryden-mobil.jpg", "Rydén Bygg", SV ? "grön startsida om renoveringar" : "green home page about renovations"],
+    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "tassbo-mobil.jpg", "Tassbo Hunddagis", SV ? "sandfärgad startsida med två hundar" : "sand-coloured home page with two dogs"],
+    ["urbancuts", "urban-cuts.jpg", "urban-mobil.jpg", "Urban Cuts", SV ? "mörk startsida för en barberare" : "dark home page for a barber shop"],
+    ["vvskungarna", "vvskungarna.jpg", "vvs-mobil.jpg", "VVS KUNGARNA", SV ? "ljusblå startsida om ventilation och VVS" : "light blue home page about ventilation and plumbing"],
+  ];
+  // Ladda alla bilder i förväg så bytet går mjukt
+  sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
+  const host = "avwdesign.github.io/";
+  const at = (n) => sites[n % sites.length];
+  let k = 0; // webbläsaren visar sites[k], kort 1 k+1, kort 2 k+2, mobilen k+3
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ready = (im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+  // Mjukt byte: en kopia med den nya bilden läggs exakt ovanpå och tonar in.
+  // Först när den nya bilden är helt färdig byts originalet och kopian tas bort,
+  // så skärmen är aldrig tom eller vit.
+  const crossfade = async (img, src, alt) => {
+    const pre = new Image(); pre.src = src;
+    await ready(pre);
+    const g = img.cloneNode();
+    g.className = "ghost"; g.alt = ""; g.src = src;
+    g.style.left = img.offsetLeft + "px"; g.style.top = img.offsetTop + "px";
+    g.style.width = img.offsetWidth + "px"; g.style.height = img.offsetHeight + "px";
+    img.after(g);
+    await ready(g);
+    requestAnimationFrame(() => g.classList.add("in"));
+    await wait(650);
+    img.src = src; if (alt) img.alt = alt;
+    await ready(img);
+    g.remove();
+  };
+  const next = async () => {
+    k = (k + 1) % sites.length;
+    const [path] = at(k);
+    bar.classList.add("typing");
+    let t = bar.textContent;
+    while (t.length > host.length) { t = t.slice(0, -1); bar.textContent = t; await wait(22); }
+    for (const ch of path) { t += ch; bar.textContent = t; await wait(55); }
+    bar.classList.remove("typing");
+    await Promise.all([
+      crossfade(shot, dir + at(k)[1], at(k)[3] + ": " + at(k)[4]),
+      crossfade(back1, dir + at(k + 1)[1]),
+      crossfade(back2, dir + at(k + 2)[1]),
+      crossfade(mob, dir + at(k + 3)[2], at(k + 3)[3] + (SV ? " i en mobil" : " on a phone")),
+    ]);
+  };
+  let busy = false;
+  setInterval(async () => {
+    if (busy || document.hidden) return;
+    busy = true; try { await next(); } finally { busy = false; }
+  }, 5200);
+}
+
+
 /* 4. Karusellen med arbeten: pilknappar */
-const track = $(".track"), prev = $("#prev"), next = $("#next");
-if (track && prev) {
+const track = $(".track"), prevBtn = $("#prev"), nextBtn = $("#next");
+if (track && prevBtn) {
   const step = () => track.querySelector("li").offsetWidth + 22;
-  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: calm ? "auto" : "smooth" }));
-  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: calm ? "auto" : "smooth" }));
-  const upd = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+  prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: calm ? "auto" : "smooth" }));
+  nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: calm ? "auto" : "smooth" }));
+  const upd = () => { prevBtn.disabled = track.scrollLeft < 8; nextBtn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
   track.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
 }
 

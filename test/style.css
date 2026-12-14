@@ -87,20 +87,6 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--ink); col
 .hero .facts { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid #2c2c2c; color: var(--muted-dark); font-size: .95rem; }
 .hero .facts b { color: var(--white); font-weight: 500; }
 
-/* Skärmarna: en webbläsare och en mobil, platt skugga, ingen glöd */
-.shots { position: relative; padding-bottom: 6%; }
-.browser { background: #2a2a2a; border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
-.bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #2a2a2a; }
-.bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a4a4a; }
-.bar em { margin-left: 10px; font-style: normal; font-size: .72rem; color: #9a978f; }
-.screen { position: relative; aspect-ratio: 16 / 10; background: #222; }
-.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .9s ease; }
-.screen img.out { opacity: 0; }
-.phone { position: absolute; right: -2%; bottom: 0; width: 25%; border: 5px solid #2a2a2a; border-radius: 22px; overflow: hidden; background: #2a2a2a; box-shadow: 0 24px 40px -14px rgba(0,0,0,.7); }
-.phone .screen { aspect-ratio: 390 / 760; border-radius: 16px; overflow: hidden; }
-.caption { margin-top: 1rem; font-size: .9rem; color: var(--muted-dark); }
-.caption a { color: var(--white); }
-
 /* ---------- Sektioner ---------- */
 section.block { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 2.2rem; }
@@ -213,10 +199,308 @@ section.block { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 @media (max-width: 360px) { .logo { font-size: 1.05rem; } .logo svg { width: 28px; height: 28px; } }
 
 /* Mobil: bildtext bredvid mobilen, priserna bläddras i sidled (kortare sida) */
-.caption { padding-right: 28%; }
 @media (max-width: 899px) {
   .plans { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 360px); gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 1rem; scroll-padding-left: var(--pad); border-top: 0; }
   .plan, .plan + .plan { scroll-snap-align: start; border: 1px solid var(--line); border-top: 2px solid var(--ink); padding: 1.4rem; background: var(--white); }
   .plan.pick { border-top-color: var(--accent); }
   .plan.pick::before { display: none; }
 }
+
+
+/* =========================================================
+   HERO-EFFEKTERNA FRÅN HUVUDSIDAN (tillbaka på begäran 2026-12-14)
+   Partikelnät, norrsken, 3D-skärmar, etiketter. Ljus version är standard,
+   mörk med ?hero=mork. Variablerna nedan behövs bara för heron.
+   ========================================================= */
+:root { --night: #0b1024; --night-2: #131a36; --night-line: rgba(255, 255, 255, .09); --on-dark: #f2f3f5; --on-dark-muted: #a3a7b1;
+  --accent-2: #ff9a4d; --accent-text: #b23f1c; --glow: rgba(228, 87, 46, .35); --surface: #fff;
+  --shadow-lg: 0 2px 6px rgba(11, 12, 16, .08), 0 30px 70px rgba(11, 12, 16, .18);
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; }
+.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* ---------- 4. HERO ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(3rem, 8vw, 6rem) clamp(3.5rem, 8vw, 6rem); }
+/* Rutnät + orange glöd bakom skärmbilderna */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(var(--night-line) 1px, transparent 1px), linear-gradient(90deg, var(--night-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 35%, #000 25%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 60% 35%, #000 25%, transparent 75%); }
+.hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 720px; height: 720px; right: -160px; top: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(228, 87, 46, .30), rgba(255, 154, 77, .10) 55%, transparent); filter: blur(10px); }
+.hero-grid { display: grid; gap: 3.25rem; align-items: center; }
+.avail { display: inline-flex; align-items: center; gap: .55rem; padding: .32rem .8rem .32rem .65rem; margin-bottom: 1.6rem; border: 1px solid var(--night-line); border-radius: 999px; background: rgba(255, 255, 255, .04); font-family: var(--mono); font-size: .76rem; font-weight: 600; letter-spacing: .04em; color: var(--on-dark); }
+.avail::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d27d; box-shadow: 0 0 0 4px rgba(52, 210, 125, .16), 0 0 12px rgba(52, 210, 125, .6); }
+.hero h1 { color: #fff; }
+.hero .sub { font-size: clamp(1.08rem, 1.6vw, 1.22rem); color: var(--on-dark-muted); max-width: 36rem; margin: 1.5rem 0 2.2rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-points { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 2.25rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; color: var(--on-dark-muted); }
+.hero-points li { display: flex; align-items: center; gap: .45rem; }
+.hero-points .i { color: var(--accent-2); stroke-width: 2.4; width: 16px; height: 16px; }
+
+/* Skärmbilder i webbläsar- och mobilram */
+.devices { position: relative; padding: 0 1.5rem 2.5rem 0; }
+.browser { border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--line); }
+.browser-bar { display: flex; align-items: center; gap: .4rem; height: 30px; padding-inline: .8rem; background: #f1f2f4; border-bottom: 1px solid var(--line); }
+.browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d3d5db; }
+.browser-bar em { margin-left: .6rem; flex: 1; max-width: 60%; height: 16px; border-radius: 6px; background: #fff; font-style: normal; font-family: var(--mono); font-size: .6rem; line-height: 16px; padding-left: .6rem; color: var(--muted); overflow: hidden; white-space: nowrap; }
+.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+/* I heron: mörk ram med glödande kant */
+.hero .browser { background: var(--night-2); border-color: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 40px 80px -20px rgba(0, 0, 0, .7), 0 0 60px -10px var(--glow); }
+.hero .browser-bar { background: #161820; border-bottom-color: rgba(255, 255, 255, .08); }
+.hero .browser-bar span { background: #3a3d47; }
+.hero .browser-bar em { background: #0d0e13; color: var(--on-dark-muted); }
+.phone { position: absolute; right: 0; bottom: 0; width: 30%; min-width: 110px; padding: 6px; border-radius: 26px; background: #050608; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -10px rgba(0, 0, 0, .7); }
+.phone img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; }
+
+/* =========================================================
+   13. HERO-EFFEKTER (Drasner: rörelse med syfte, 150–300 ms för interaktion,
+   långsamma loopar i bakgrunden; allt stängs av med prefers-reduced-motion)
+   ========================================================= */
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Ljuskägla + rutnät som lyser upp runt muspekaren (--mx/--my sätts i script.js) */
+.hero-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 154, 77, .16), transparent 65%); }
+.hero-fx::before { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255, 154, 77, .4) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 154, 77, .4) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%); mask-image: radial-gradient(260px circle at var(--mx, 72%) var(--my, 35%), #000, transparent 70%);
+  opacity: var(--fx-on, 0); transition: opacity .4s; }
+
+/* Glöden bakom skärmbilderna andas långsamt */
+.hero::after { animation: glow-drift 14s ease-in-out infinite alternate; }
+@keyframes glow-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 40px) scale(1.12); } }
+
+/* Inglidning när sidan laddas, i tur och ordning */
+.hero-grid > div:first-child > * { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-grid > div:first-child > :nth-child(2) { animation-delay: .08s; }
+.hero-grid > div:first-child > :nth-child(3) { animation-delay: .16s; }
+.hero-grid > div:first-child > :nth-child(4) { animation-delay: .24s; }
+.hero-grid > div:first-child > :nth-child(5) { animation-delay: .32s; }
+.devices { animation: rise 1s .25s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Gradienttexten glider sakta */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero h1 em { background-image: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 30%, #ffd2a8 50%, var(--accent-2) 70%, var(--accent) 100%); background-size: 220% 100%; animation: shimmer 7s linear infinite; }
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+
+/* 3D-lutning av skärmbilderna (--rx/--ry sätts i script.js) */
+.hero-grid { perspective: 1400px; }
+.devices { transform-style: preserve-3d; }
+.devices > .browser, .devices > .phone, .devices > .chips { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+/* Vilar i en tydlig 3D-vinkel även utan mus; musen vrider vidare */
+.devices > .browser { transform: rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+.devices > .phone { transform: translateZ(60px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+
+/* Ljusstrimma som snurrar runt webbläsarramen */
+.hero .browser { position: relative; }
+.hero .browser::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--beam), transparent 0 72%, rgba(255, 154, 77, .0) 74%, #ff9a4d 84%, #e4572e 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam 6s linear infinite; }
+@keyframes beam { to { --beam: 360deg; } }
+
+/* Svävande etiketter runt skärmbilderna */
+.chips { position: absolute; inset: 0; pointer-events: none; transform: translateZ(70px); }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .75rem; border-radius: 10px;
+  background: rgba(17, 19, 25, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6);
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .03em; color: var(--on-dark); white-space: nowrap;
+  animation: float 6s ease-in-out infinite; }
+.chip .i { width: 15px; height: 15px; color: var(--accent-2); }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d27d; box-shadow: 0 0 8px rgba(52, 210, 125, .8); order: 3; }
+.c1 { left: -14px; top: 58%; }
+.c2 { left: 10%; bottom: 4px; animation-delay: -2s; }
+.c3 { right: 26%; top: -22px; animation-delay: -4s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 520px) { .c3 { display: none; } .c1 { left: -6px; } }
+
+/* Ljuspunkt i "Tar emot nya projekt" pulserar */
+.avail::before { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(52, 210, 125, .16), 0 0 12px rgba(52, 210, 125, .6); } 50% { box-shadow: 0 0 0 7px rgba(52, 210, 125, .06), 0 0 18px rgba(52, 210, 125, .9); } }
+
+/* 14. MER HIGH-TECH: partikelnät, skanner, skrivande adressfält */
+/* Partikelnätet (ritas av script.js) – svagare till vänster så texten syns */
+.hero-net { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); }
+
+/* Skannerlinje som sveper ner över skärmbilden */
+.hero .browser::before { content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 90px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 154, 77, .14) 70%, rgba(255, 190, 140, .7) 98%, transparent);
+  mix-blend-mode: screen; animation: scan 4.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+@keyframes scan { 0% { transform: translateY(-100px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--scan-end, 420px)); opacity: 0; } }
+
+/* Byte av skärmbild: tonar ut/in */
+.devices img { transition: opacity .45s ease, filter .45s ease; }
+.devices img.swap { opacity: 0; filter: blur(6px); }
+
+/* Blinkande markör i adressfältet medan det "skrivs" */
+.browser-bar em.typing::after { content: "▍"; margin-left: 1px; color: var(--accent-2); animation: caret .7s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .browser::before, .hero .browser::after { display: none; }
+  .hero-fx::before { display: none; }
+  .devices > .browser, .devices > .phone { transform: none !important; }
+}
+
+/* =========================================================
+   15. NORRSKEN + SVÄVANDE DEMOSIDOR (idé 1 + A)
+   Midnattsblå botten, färgmoln i orange, lila, indigo och turkos.
+   Vit text har >12:1 mot bakgrunden, så läsbarheten är kvar.
+   ========================================================= */
+.hero { background: radial-gradient(120% 80% at 50% -10%, #1a2456 0%, transparent 60%), linear-gradient(180deg, #0b1024 0%, #0d1030 60%, #150f33 100%); }
+.hero::after { inset: -15%; width: auto; height: auto; border-radius: 0; filter: blur(40px);
+  background:
+    radial-gradient(32% 30% at 72% 34%, rgba(228, 87, 46, .42), transparent 70%),
+    radial-gradient(30% 28% at 88% 72%, rgba(168, 85, 247, .34), transparent 70%),
+    radial-gradient(28% 26% at 52% 88%, rgba(45, 212, 191, .20), transparent 70%),
+    radial-gradient(30% 24% at 38% 8%, rgba(99, 102, 241, .30), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate; }
+@keyframes aurora {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(-4%, 3%) rotate(6deg) scale(1.08); }
+  100% { transform: translate(3%, -2%) rotate(-4deg) scale(1.04); } }
+
+/* Fler demosidor som svävar bakom webbläsaren, på olika djup */
+.stack { position: absolute; margin: 0; border-radius: 10px; overflow: hidden; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, .14); background: var(--night-2);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 40px -12px rgba(168, 85, 247, .45);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.stack img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.stack::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11, 16, 36, .25)); }
+.s1 { width: 60%; left: -8%; top: -17%;
+  transform: translateZ(-60px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+.s2 { width: 56%; right: -12%; top: -9%;
+  transform: translateZ(-100px) rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-14deg + var(--ry, 0deg))); }
+/* Guppar med "translate" så att djup och vinkel i "transform" får vara kvar */
+.s1 { animation: float-deep 8s ease-in-out infinite; }
+.s2 { animation: float-deep 9s -3s ease-in-out infinite; }
+@keyframes float-deep { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* På mobil/surfplatta: håll den bakre skärmen innanför kanten */
+@media (max-width: 899px) { .s1 { left: 0; } }
+@media (max-width: 520px) { .s2 { display: none; } .s1 { top: -10%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .s1, .s2 { animation: none; }
+}
+
+/* =========================================================
+   16. LJUS HERO (2026-12-11). Gäller bara när <html data-hero="ljus"> (standard).
+   Byt version med ?hero=mork i adressen. Standard sätts i <html data-hero> i båda index.html. Kontrast: mörk text #0b0c10 mot #fbf8f5 >18:1,
+   grå text #5a5d66 >6:1, orange rubrikord #c8461f >4.5:1.
+   ========================================================= */
+/* Sidhuvud: ljust glas */
+[data-hero="ljus"] header.site { background: rgba(255, 255, 255, .86); color: var(--ink); border-bottom-color: var(--line); }
+[data-hero="ljus"] header.site :focus-visible, [data-hero="ljus"] .hero :focus-visible { outline-color: var(--accent-text); }
+[data-hero="ljus"] .logo img { box-shadow: 0 0 0 1px var(--line); }
+[data-hero="ljus"] .tg { background: #fff; border-color: var(--line); color: var(--ink); }
+[data-hero="ljus"] #menu { background: #fff; border-bottom-color: var(--line); box-shadow: 0 24px 40px rgba(40, 30, 80, .12); }
+[data-hero="ljus"] #menu a { color: var(--ink); border-bottom-color: var(--line); }
+[data-hero="ljus"] .lang { border-color: var(--line); color: var(--muted); }
+[data-hero="ljus"] .lang:hover { color: var(--ink); border-color: #c9cbd2; }
+@media (min-width: 900px) {
+  [data-hero="ljus"] #menu { background: none; box-shadow: none; }
+  [data-hero="ljus"] #menu a { color: var(--muted); }
+  [data-hero="ljus"] #menu a:hover, [data-hero="ljus"] #menu a.active { color: var(--ink); }
+}
+
+/* Heron: varm vit botten med pastellmoln */
+[data-hero="ljus"] .hero { background: #fbf8f5; color: var(--ink); }
+[data-hero="ljus"] .hero::before { background-image: linear-gradient(rgba(11, 16, 36, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 16, 36, .06) 1px, transparent 1px); }
+[data-hero="ljus"] .hero::after { filter: blur(50px); background:
+  radial-gradient(32% 30% at 72% 34%, rgba(255, 170, 130, .65), transparent 70%),
+  radial-gradient(30% 28% at 88% 74%, rgba(196, 170, 255, .65), transparent 70%),
+  radial-gradient(28% 26% at 50% 90%, rgba(150, 220, 235, .55), transparent 70%),
+  radial-gradient(30% 24% at 36% 6%, rgba(255, 214, 170, .6), transparent 70%); }
+[data-hero="ljus"] .hero-net { opacity: .45; }
+[data-hero="ljus"] .hero h1 { color: var(--ink); }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  [data-hero="ljus"] .hero h1 em { background-image: linear-gradient(100deg, #b23f1c 0%, #c8461f 30%, #e0603a 50%, #c8461f 70%, #b23f1c 100%); }
+}
+[data-hero="ljus"] .hero .sub, [data-hero="ljus"] .hero-points { color: var(--muted); }
+[data-hero="ljus"] .hero-points .i { color: var(--accent-text); }
+[data-hero="ljus"] .avail { color: var(--ink); background: #fff; border-color: var(--line); }
+[data-hero="ljus"] .hero .btn.line { color: var(--ink); border-color: #c9cbd2; }
+@media (hover: hover) { [data-hero="ljus"] .hero .btn.line:hover { background: #fff; border-color: var(--ink); color: var(--ink); } }
+
+/* Ramar och etiketter i ljust glas */
+[data-hero="ljus"] .hero .browser { background: #fff; border-color: var(--line); box-shadow: 0 40px 80px -30px rgba(40, 30, 80, .35), 0 0 0 1px rgba(255, 255, 255, .6); }
+[data-hero="ljus"] .hero .browser-bar { background: #f1f2f4; border-bottom-color: var(--line); }
+[data-hero="ljus"] .hero .browser-bar span { background: #d3d5db; }
+[data-hero="ljus"] .hero .browser-bar em { background: #fff; color: var(--muted); }
+[data-hero="ljus"] .stack { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -24px rgba(40, 30, 80, .4); }
+[data-hero="ljus"] .phone { background: #fff; border-color: var(--line); box-shadow: 0 30px 60px -20px rgba(40, 30, 80, .45); }
+[data-hero="ljus"] .chip { background: rgba(255, 255, 255, .88); color: var(--ink); border-color: var(--line); box-shadow: 0 12px 30px -10px rgba(40, 30, 80, .3); }
+[data-hero="ljus"] .chip .i { color: var(--accent-text); }
+/* Randen under heron blir ljus också (förut mörkblå) */
+[data-hero="ljus"] .strip { background: #fff; color: var(--muted); border-top-color: var(--line); border-bottom-color: var(--line); }
+[data-hero="ljus"] .strip ul { color: var(--muted); }
+[data-hero="ljus"] .strip .i { color: var(--accent-text); }
+
+/* =========================================================
+   17. VERSION "MÖRK" (data-hero="mork"): norrskenet + ljusa ramar på skärmarna
+   och en mjuk glöd så att demosidorna lyser fram mot det mörka.
+   ========================================================= */
+[data-hero="mork"] .hero .browser { background: #fff; border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .07), 0 40px 80px -20px rgba(0, 0, 0, .75), 0 0 90px -10px rgba(255, 190, 150, .45); }
+[data-hero="mork"] .hero .browser-bar { background: #f1f2f4; border-bottom-color: var(--line); }
+[data-hero="mork"] .hero .browser-bar span { background: #d3d5db; }
+[data-hero="mork"] .hero .browser-bar em { background: #fff; color: var(--muted); }
+[data-hero="mork"] .stack { background: #fff; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 0 0 5px rgba(255, 255, 255, .05), 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 50px -12px rgba(196, 170, 255, .5); }
+[data-hero="mork"] .phone { background: #f4f5f7; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .07), 0 30px 60px -10px rgba(0, 0, 0, .75), 0 0 60px -10px rgba(255, 190, 150, .4); }
+
+/* =========================================================
+   18. MJUKT BILDBYTE: den nya bilden läggs ovanpå den gamla och tonar in,
+   så skärmen blir aldrig tom eller vit under bytet (script.js avsnitt 9).
+   ========================================================= */
+.devices img.ghost { position: absolute; z-index: auto; margin: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.devices img.ghost.in { opacity: 1; }
+
+
+/* Anpassning till testsidans sidhuvud och text */
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1.05fr; } }
+[data-hero="mork"] header.site { background: var(--night); border-bottom-color: var(--night-line); }
+[data-hero="ljus"] header.site { backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
+[data-hero="ljus"] .logo span { color: var(--muted); }
+[data-hero="ljus"] #menu a:hover, [data-hero="ljus"] #menu a[aria-current] { color: var(--ink); text-decoration-color: var(--accent); }
+[data-hero="ljus"] .hero .intro, [data-hero="ljus"] .hero .facts { color: var(--muted); }
+[data-hero="ljus"] .hero .facts { border-top-color: var(--line); }
+[data-hero="ljus"] .hero .facts b { color: var(--ink); }
+[data-hero="ljus"] .hero h1 .u path { stroke: var(--accent); }
+[data-hero="ljus"] .hero :focus-visible { outline-color: var(--accent); }
+
+/* =========================================================
+   ARBETEN SOM CASE-KORT: kundens färg, datorbild + mobilbild,
+   lugn rörelse när man håller musen över.
+   ========================================================= */
+.track { grid-auto-columns: min(86%, 540px); gap: 1.6rem; }
+.case { position: relative; display: block; aspect-ratio: 5 / 4; border-radius: 16px; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none;
+  background: radial-gradient(90% 80% at 85% 8%, rgba(255, 255, 255, .2), transparent 60%), var(--c); }
+.case.light { color: var(--ink); background: radial-gradient(90% 80% at 85% 8%, rgba(255, 255, 255, .7), transparent 60%), var(--c); }
+.case::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, .17) 1px, transparent 1.3px); background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(155deg, #000 10%, transparent 65%); mask-image: linear-gradient(155deg, #000 10%, transparent 65%); }
+.case.light::before { background-image: radial-gradient(rgba(0, 0, 0, .13) 1px, transparent 1.3px); }
+.case .num { position: absolute; left: 1.2rem; top: 1rem; font-size: .85rem; font-weight: 500; opacity: .8; letter-spacing: .02em; }
+.case .frame { position: absolute; left: 9%; top: 15%; width: 76%; border-radius: 9px; overflow: hidden; background: #eef0f3; padding-top: 16px;
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .18); transform: rotate(-2.5deg); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.case .frame::before { content: ""; position: absolute; top: 5px; left: 9px; width: 34px; height: 6px;
+  background: radial-gradient(circle at 3px 3px, #c8cad0 2.6px, transparent 3px) 0 0 / 11px 6px repeat-x; }
+.case .frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.case .mob { position: absolute; right: 7%; bottom: -7%; width: 22%; padding: 4px; border-radius: 18px; background: #0d0d0f; overflow: hidden;
+  box-shadow: 0 26px 44px -12px rgba(0, 0, 0, .65); transform: rotate(5deg); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.case .mob img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 14px; }
+.case .open { position: absolute; left: 1.2rem; bottom: 1rem; font-size: .9rem; font-weight: 500; padding: .42rem .85rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.case.light .open { background: rgba(255, 255, 255, .75); }
+@media (hover: hover) {
+  .case:hover .frame { transform: rotate(-1deg) translateY(-8px) scale(1.02); }
+  .case:hover .mob { transform: rotate(2deg) translateY(-14px); }
+  .case:hover .open { opacity: 1; transform: none; }
+}
+.case:focus-visible .open { opacity: 1; transform: none; }
+.work .meta { margin-top: 1.1rem; }
+.work h3 { font-size: 1.45rem; }
+.work .links { align-items: center; margin-top: 1rem; }
+.go { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.05rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; transition: background .2s; }
+.go:hover { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .case .frame, .case .mob { transition: none; } }
