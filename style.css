@@ -621,13 +621,26 @@ html, body { overflow-x: clip; }
    21. KORTARE SIDA: arbetena två och två på dator, lite tätare sektioner.
    Menyn göms när man scrollar nedåt och kommer tillbaka när man scrollar uppåt.
    ========================================================= */
-@media (min-width: 960px) {
-  .works { grid-template-columns: 1fr 1fr; gap: 4rem 3rem; }
-  .work { grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
-  .work:nth-child(even) .work-media { order: 0; }
-  .work h3 { font-size: 1.75rem; }
-  .work-list { margin: 1.1rem 0 1.4rem; }
-}
+/* Arbetena ligger bredvid varandra i en rad man bläddrar i sidled (svep, pilar eller tangentbord) */
+.wk-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: -.5rem 0 1.25rem; }
+.wk-hint { font-size: .9rem; color: var(--muted); }
+.wk-btns { display: flex; gap: .5rem; }
+.wk-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.wk-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.wk-btn:disabled { opacity: .35; pointer-events: none; }
+.wk-btn .i { width: 18px; height: 18px; }
+.works { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; padding: .5rem 2px 1.25rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.works:focus-visible { outline-offset: 6px; }
+.work { scroll-snap-align: start; grid-template-columns: 1fr; gap: 1.1rem; align-items: start; align-content: start; }
+.work:nth-child(even) .work-media { order: 0; }
+.work h3 { font-size: 1.45rem; margin-bottom: .45rem; }
+.work p { font-size: .97rem; }
+.work-tags { margin-bottom: .7rem; }
+.work-list { gap: .4rem; margin: .9rem 0 1.2rem; font-size: .93rem; }
+.work .cta { gap: .5rem; }
+@media (min-width: 700px) { .works { grid-auto-columns: calc((100% - 1.25rem) / 2); } }
+@media (min-width: 1100px) { .works { grid-auto-columns: calc((100% - 2 * 1.5rem) / 3); gap: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .works { scroll-behavior: auto; } }
 header.site { transition: transform .45s cubic-bezier(.2, .7, .2, 1), background .3s, border-color .3s; }
 header.site.hide { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { header.site.hide { transform: none; } }

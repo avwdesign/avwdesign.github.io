@@ -341,3 +341,13 @@ if (fine && !calm) {
   });
 }
 
+
+/* 11. ARBETEN I SIDLED: pilknapparna bläddrar ett kort i taget */
+const works = $("#works");
+if (works) {
+  const btns = $$(".wk-btn");
+  const step = () => { const c = works.querySelector(".work"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(works).columnGap || 0) : works.clientWidth; };
+  btns.forEach((b) => b.addEventListener("click", () => works.scrollBy({ left: step() * Number(b.dataset.dir), behavior: calm ? "auto" : "smooth" })));
+  const upd = () => { btns[0].disabled = works.scrollLeft < 8; btns[1].disabled = works.scrollLeft + works.clientWidth > works.scrollWidth - 8; };
+  works.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+}

@@ -135,7 +135,14 @@
       <h2>Six industries, six different solutions</h2>
       <p class="lead">Each site is built around what that industry's customers need. Click through and try them – they really work, in English and Swedish.</p>
     </div>
-    <div class="works">
+    <div class="wk-ctrl">
+      <p class="wk-hint">Swipe or use the arrows to see all six</p>
+      <div class="wk-btns">
+        <button class="wk-btn" type="button" data-dir="-1" aria-label="Previous sites" aria-controls="works"><svg class="i" aria-hidden="true" style="transform:rotate(-135deg)"><use href="#i-arrow"/></svg></button>
+        <button class="wk-btn" type="button" data-dir="1" aria-label="Next sites" aria-controls="works"><svg class="i" aria-hidden="true" style="transform:rotate(45deg)"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="works" id="works" tabindex="0" aria-label="Examples of websites">
       <article class="work">
         <a class="work-media" href="https://avwdesign.github.io/norrby-bilservice/" aria-label="Open Norrby Bilservice">
           <div class="browser">
