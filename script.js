@@ -41,7 +41,15 @@ document.addEventListener("click", (e) => { if (menu.classList.contains("open") 
 window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
 /* 2. SIDHUVUD VID SCROLL */
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+// Menyn göms när man scrollar nedåt och kommer tillbaka direkt när man scrollar uppåt
+let lastY = window.scrollY;
+const onScroll = () => {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 8);
+  if (y > 200 && y > lastY + 4 && !menu.classList.contains("open") && !header.contains(document.activeElement)) header.classList.add("hide");
+  else if (y < lastY - 4 || y < 200) header.classList.remove("hide");
+  lastY = y;
+};
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
@@ -273,6 +281,7 @@ if (shot && bar && back1 && back2 && mob && !calm) {
     ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "tassbo-mobil.jpg", "Tassbo Hunddagis", SV ? "sandfärgad startsida med två hundar" : "sand-coloured home page with two dogs"],
     ["urbancuts", "urban-cuts.jpg", "urban-mobil.jpg", "Urban Cuts", SV ? "mörk startsida för en barberare" : "dark home page for a barber shop"],
     ["vvskungarna", "vvskungarna.jpg", "vvs-mobil.jpg", "VVS KUNGARNA", SV ? "ljusblå startsida om ventilation och VVS" : "light blue home page about ventilation and plumbing"],
+    ["sodra-ik", "sodra-ik.jpg", "sodra-mobil.jpg", "Södra IK", SV ? "kvällsarena med strålkastare för en fotbollsklubb" : "floodlit match-night stadium for a football club"],
   ];
   // Ladda alla bilder i förväg så bytet går mjukt
   sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
