@@ -1,45 +1,160 @@
 // =========================================================
-// AvW Design – TESTVERSION, funktioner (engelska + svenska)
-// 1 Meny  2 Aktiv menylänk  3 Skärmarna i heron  4 Karusellen  5 Paketknappar  6 Kontaktformulär  7 Årtal
-// Hälften så mycket kod som förut: inga partiklar eller mus-effekter.
+// AVW DESIGN – FUNKTIONER (samma fil för engelska och svenska)
+// 1. Mobilmeny  2. Sidhuvud vid scroll  3. Aktiv menylänk
+// 4. Paketknappar fyller i formuläret  5. Kontaktformulär (skickas via Web3Forms)  6. Årtal
 // =========================================================
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const SV = document.documentElement.lang === "sv";
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* Texter på båda språken */
 const T = SV ? {
-  name: "Skriv ditt namn.", email: "Skriv en e-postadress, till exempel namn@foretag.se.", msg: "Berätta lite om projektet (minst 10 tecken).",
-  fix: "Kontrollera de markerade fälten.", sending: "Skickar …", thanks: "Tack! Ditt meddelande är skickat. Jag svarar oftast inom en dag.",
-  failed: "Det gick inte att skicka just nu. Försök igen om en liten stund.", subject: "Ny förfrågan från hemsidan",
+  name: "Skriv ditt namn.",
+  email: "Skriv en e-postadress, till exempel namn@foretag.se.",
+  msg: "Berätta lite om projektet (minst 10 tecken).",
+  fix: "Kontrollera de markerade fälten.",
+  sending: "Skickar …",
+  thanks: "Tack! Ditt meddelande är skickat. Jag svarar oftast inom en dag.",
+  failed: "Det gick inte att skicka just nu. Försök igen om en liten stund.",
+  subject: "Ny förfrågan från hemsidan",
   labels: ["Namn", "E-post", "Företag/webbplats", "Paket", "Meddelande"]
 } : {
-  name: "Please enter your name.", email: "Please enter an email address, e.g. name@company.com.", msg: "Tell me a little about the project (at least 10 characters).",
-  fix: "Please check the highlighted fields.", sending: "Sending …", thanks: "Thank you! Your message has been sent. I usually reply within a day.",
-  failed: "The message could not be sent right now. Please try again in a moment.", subject: "New enquiry from the website",
+  name: "Please enter your name.",
+  email: "Please enter an email address, e.g. name@company.com.",
+  msg: "Tell me a little about the project (at least 10 characters).",
+  fix: "Please check the highlighted fields.",
+  sending: "Sending …",
+  thanks: "Thank you! Your message has been sent. I usually reply within a day.",
+  failed: "The message could not be sent right now. Please try again in a moment.",
+  subject: "New enquiry from the website",
   labels: ["Name", "Email", "Company/website", "Package", "Message"]
 };
 
-/* 1. Meny */
+/* 1. MOBILMENY */
 const header = $("header.site"), tg = $(".tg"), menu = $("#menu");
-const setMenu = (open) => { menu.classList.toggle("open", open); tg.setAttribute("aria-expanded", open); };
+function setMenu(open) { menu.classList.toggle("open", open); tg.setAttribute("aria-expanded", open); }
 tg.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 $$("#menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); tg.focus(); } });
+document.addEventListener("click", (e) => { if (menu.classList.contains("open") && !header.contains(e.target)) setMenu(false); });
+window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-/* 2. Aktiv menylänk */
-const links = $$("#menu a");
-const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-  if (!en.isIntersecting) return;
-  links.forEach((l) => l.getAttribute("href") === "#" + en.target.id ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
-}), { rootMargin: "-45% 0px -50% 0px" });
-$$("main section[id]").forEach((s) => io.observe(s));
+/* 2. SIDHUVUD VID SCROLL */
+// Menyn göms när man scrollar nedåt och kommer tillbaka när man scrollar uppåt
+let lastY = window.scrollY;
+const onScroll = () => {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 8);
+  if (y > 160 && y > lastY + 4 && !menu.classList.contains("open")) header.classList.add("hide");
+  else if (y < lastY - 4 || y < 160) header.classList.remove("hide");
+  lastY = y;
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-/* 3. HERO-EFFEKTER från huvudsidan (7–9 där) */
+/* 3. AKTIV MENYLÄNK */
+const navLinks = $$("#menu a");
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const target = entry.target.id ? "#" + entry.target.id : null;
+    navLinks.forEach((link) => {
+      const on = link.getAttribute("href") === target;
+      link.classList.toggle("active", on);
+      if (on) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+// flera sidor: aktiv länk sätts i HTML (aria-current)
+
+/* 4. PAKETKNAPPAR: väljer paketet i formuläret */
+{ const p = new URLSearchParams(location.search).get("plan"); const s = $("#package"); if (p && s && [...s.options].some((o) => o.value === p)) s.value = p; }
+
+/* 5. KONTAKTFORMULÄR
+   Sidan har ingen egen server, så meddelandet skickas via tjänsten Web3Forms (web3forms.com)
+   som mejlar det vidare. Nyckeln nedan (access key) pekar på din mejladress, så själva
+   adressen syns inte någonstans i koden. Nyckeln är inte hemlig: den kan bara skicka mejl till dig.
+   Ny nyckel? Skapa den på web3forms.com och byt ut den här. */
+const ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = "0f02a844-bc3e-47c6-8a46-c74043cc2d57";
+const form = $("#contact-form");
+if (form) {
+const rules = {
+  name: (el) => el.value.trim().length >= 2 ? "" : T.name,
+  email: (el) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? "" : T.email,
+  message: (el) => el.value.trim().length >= 10 ? "" : T.msg
+};
+function check(el) {
+  const msg = rules[el.name](el);
+  el.closest(".f").querySelector(".err").textContent = msg;
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+const required = Object.keys(rules).map((n) => form.elements[n]);
+required.forEach((el) => {
+  el.addEventListener("blur", () => check(el));
+  el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
+});
+const status = $("#form-status");
+const sendBtn = form.querySelector('button[type="submit"]');
+
+function showFailed() {
+  status.className = "st bad";
+  status.textContent = T.failed;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const bad = required.filter((el) => !check(el));
+  if (bad.length) { status.className = "st bad"; status.textContent = T.fix; bad[0].focus(); return; }
+
+  const v = (n) => form.elements[n].value.trim();
+  // Fältnamnen blir rubriker i mejlet du får. "email" blir svarsadress automatiskt.
+  const data = {
+    [T.labels[0]]: v("name"),
+    email: v("email"),
+    [T.labels[2]]: v("company") || "–",
+    [T.labels[3]]: v("package"),
+    [T.labels[4]]: v("message"),
+    access_key: ACCESS_KEY,
+    subject: T.subject + (v("company") ? " – " + v("company") : ""),
+    from_name: "AvW Design",
+    botcheck: form.elements.botcheck.value // dolt fält: fylls bara i av spambottar
+  };
+
+  sendBtn.disabled = true;
+  status.className = "st";
+  status.textContent = T.sending;
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+    form.reset();
+    required.forEach((el) => el.removeAttribute("aria-invalid"));
+    status.className = "st good";
+    status.textContent = T.thanks;
+  } catch (err) {
+    showFailed();
+  } finally {
+    sendBtn.disabled = false;
+  }
+});
+
+}
+
+/* 6. ÅRTAL */
+$$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
+
 /* 7. HERO-EFFEKTER: ljuskägla som följer musen och lätt 3D-lutning.
    Bara på datorer med mus, och aldrig om besökaren har valt "minska rörelse". */
 const hero = $(".hero");
 const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (hero && fine && !calm) {
   const devices = $(".devices");
   let raf = 0;
@@ -165,7 +280,6 @@ if (shot && bar && back1 && back2 && mob && !calm) {
   // [adress, datorbild, mobilbild, namn, beskrivning]
   const sites = [
     ["norrby-bilservice", "norrby-bilservice.jpg", "norrby-mobil.jpg", "Norrby Bilservice", SV ? "startsida med bokning via registreringsnummer" : "home page with booking by licence plate"],
-    ["sodra-ik", "sodra-ik.jpg", "sodra-mobil.jpg", "Södra IK", SV ? "röd startsida för en fotbollsförening" : "red home page for a football club"],
     ["ryden-bygg", "ryden-bygg.jpg", "ryden-mobil.jpg", "Rydén Bygg", SV ? "grön startsida om renoveringar" : "green home page about renovations"],
     ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "tassbo-mobil.jpg", "Tassbo Hunddagis", SV ? "sandfärgad startsida med två hundar" : "sand-coloured home page with two dogs"],
     ["urbancuts", "urban-cuts.jpg", "urban-mobil.jpg", "Urban Cuts", SV ? "mörk startsida för en barberare" : "dark home page for a barber shop"],
@@ -218,52 +332,14 @@ if (shot && bar && back1 && back2 && mob && !calm) {
   }, 5200);
 }
 
-
-/* 4. Karusellen med arbeten: pilknappar */
-const track = $(".track"), prevBtn = $("#prev"), nextBtn = $("#next");
-if (track && prevBtn) {
-  const step = () => track.querySelector("li").offsetWidth + 22;
-  prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: calm ? "auto" : "smooth" }));
-  nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: calm ? "auto" : "smooth" }));
-  const upd = () => { prevBtn.disabled = track.scrollLeft < 8; nextBtn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
-  track.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+/* 10. BENTO-TJÄNSTER: kanten lyser svagt där musen är (bara med mus, inte vid "minska rörelse") */
+if (fine && !calm) {
+  document.querySelectorAll(".bx").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--x", e.clientX - r.left + "px");
+      b.style.setProperty("--y", e.clientY - r.top + "px");
+    });
+  });
 }
 
-/* 5. Paketknappar väljer paket i formuläret */
-$$("[data-plan]").forEach((a) => a.addEventListener("click", () => { $("#package").value = a.dataset.plan; }));
-
-/* 6. Kontaktformulär (skickas via Web3Forms, se kommentarer i huvudsidans script.js) */
-const ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "0f02a844-bc3e-47c6-8a46-c74043cc2d57";
-const form = $("#contact-form");
-const rules = {
-  name: (el) => el.value.trim().length >= 2 ? "" : T.name,
-  email: (el) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? "" : T.email,
-  message: (el) => el.value.trim().length >= 10 ? "" : T.msg
-};
-const check = (el) => { const m = rules[el.name](el); el.closest(".f").querySelector(".err").textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); return !m; };
-const required = Object.keys(rules).map((n) => form.elements[n]);
-required.forEach((el) => { el.addEventListener("blur", () => check(el)); el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); }); });
-const status = $("#form-status"), sendBtn = form.querySelector('button[type="submit"]');
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const bad = required.filter((el) => !check(el));
-  if (bad.length) { status.className = "st bad"; status.textContent = T.fix; bad[0].focus(); return; }
-  const v = (n) => form.elements[n].value.trim();
-  const data = {
-    [T.labels[0]]: v("name"), email: v("email"), [T.labels[2]]: v("company") || "–", [T.labels[3]]: v("package"), [T.labels[4]]: v("message"),
-    access_key: ACCESS_KEY, subject: T.subject + (v("company") ? " – " + v("company") : ""), from_name: "AvW Design", botcheck: form.elements.botcheck.value
-  };
-  sendBtn.disabled = true; status.className = "st"; status.textContent = T.sending;
-  try {
-    const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
-    form.reset(); required.forEach((el) => el.removeAttribute("aria-invalid"));
-    status.className = "st good"; status.textContent = T.thanks;
-  } catch (err) { status.className = "st bad"; status.textContent = T.failed; }
-  finally { sendBtn.disabled = false; }
-});
-
-/* 7. Årtal */
-$$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));

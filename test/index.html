@@ -2,32 +2,30 @@
 <html lang="en" data-hero="ljus">
 <head>
   <meta charset="utf-8">
+  <!-- Hero-version: "ljus" eller "mork". Standard står i data-hero ovan. Förhandsvisa den andra med ?hero=mork eller ?hero=ljus -->
   <script>try{var h=new URLSearchParams(location.search).get("hero");if(/^(ljus|mork)$/.test(h))document.documentElement.setAttribute("data-hero",h)}catch(e){}</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web design for small businesses, fixed price | AvW Design</title>
-  <meta name="description" content="Websites for small businesses with online booking, clear prices and a fixed price from €349. Mobile-friendly, fast and found on Google. See six example sites.">
-  <!-- TESTVERSION: ska inte synas på Google förrän den ersätter huvudsidan -->
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://avwdesign.github.io/">
-  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/">
-  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/">
-  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AvW Design – websites that win small businesses more customers</title>
+  <meta name="description" content="Fast, mobile-friendly websites for small businesses – with online booking, clear pricing and a fixed price. See the work and request a free quote.">
+  <meta name="theme-color" content="#fbf8f5">
+  <!-- Same page in two languages (Aleyda Solis: hreflang for international SEO) -->
+  <link rel="canonical" href="https://avwdesign.github.io/test/">
+  <link rel="alternate" hreflang="en" href="https://avwdesign.github.io/test/">
+  <link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/test/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/test/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AvW Design">
-  <meta property="og:title" content="AvW Design – web design for small businesses">
-  <meta property="og:description" content="Mobile-friendly websites with booking and clear prices. Fixed price, and you own everything.">
-  <meta property="og:url" content="https://avwdesign.github.io/">
+  <meta property="og:title" content="AvW Design – websites that win small businesses more customers">
+  <meta property="og:description" content="Mobile-friendly websites with booking and clear pricing. Fixed price, and you own everything.">
   <meta property="og:image" content="https://avwdesign.github.io/images/og-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="sv_SE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#141414">
-  <link rel="preload" href="fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta property="og:url" content="https://avwdesign.github.io/test/">
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/test/style.css">
+  <script src="/test/script.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,16 +33,16 @@
     "name": "AvW Design",
     "url": "https://avwdesign.github.io/",
     "logo": "https://avwdesign.github.io/images/logo.svg",
-    "image": "https://avwdesign.github.io/images/og-en.jpg",
-    "description": "Web design for small businesses: websites with online booking, search visibility and monthly care, at a fixed price.",
-    "priceRange": "€349–€890",
-    "areaServed": ["Sweden", "Worldwide"],
+    "description": "Websites for small businesses: design, online booking, search visibility and maintenance.",
+    "areaServed": "Worldwide",
     "knowsLanguage": ["en", "sv"],
     "sameAs": ["https://github.com/avwdesign"]
   }
   </script>
 </head>
-<body>
+<body id="top" class="pg-home">
+<a class="skip" href="#main">Skip to content</a>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
@@ -61,250 +59,116 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
-<a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="#main" aria-label="AvW Design, to the top">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="none" stroke="#5a5a5a" stroke-width="1.5"/><g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34 L11.5 14 L17 34 M8.4 27 H14.6" stroke="currentColor"/><path d="M19.5 22 L22.75 34 L26 22" stroke="#f0754f"/><path d="M28.5 14 L31.5 34 L35.25 22.5 L39 34 L42 14" stroke="currentColor"/></g></svg>
-      <b>AvW</b><span>Design</span>
-    </a>
-    <button class="tg" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul id="menu">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a class="lang" href="sv/" hreflang="sv" lang="sv">Svenska</a></li>
-    </ul>
-    <a class="btn acc" href="#contact">Get a quote</a>
+    <a class="logo" href="/test/" aria-label="AvW Design, home"><img src="/images/logo.svg" width="36" height="36" alt="">AvW Design</a>
+    <nav aria-label="Main menu">
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Menu</button>
+      <ul id="menu">
+        <li><a href="/test/work/">Work</a></li>
+        <li><a href="/test/pricing/">Pricing</a></li>
+        <li><a href="/test/about/">About & process</a></li>
+      </ul>
+    </nav>
+    <a class="lang" href="/test/sv/" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
+    <a class="btn acc sm nav-cta" href="/test/contact/">Get a quote</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="hero-fx" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="intro">Web design for small businesses · Sweden &amp; worldwide</p>
-        <h1>Websites that bring you <span class="u">more customers<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 90 2, 130 5 S 185 9, 198 4"/></svg></span>.</h1>
-        <p class="sub">I build fast, mobile-friendly websites for garages, salons, clubs and other local businesses, with online booking and clear prices. You get a fixed price and you own everything.</p>
-        <div class="cta">
-          <a class="btn acc" href="#contact">Get a free quote</a>
-          <a class="btn line" href="#work">See six example sites</a>
-        </div>
-        <ul class="facts">
-          <li><b>From €349</b>, fixed price</li>
-          <li><b>1–4 weeks</b> to launch</li>
-          <li><b>English</b> &amp; Swedish</li>
-        </ul>
+
+<!-- HERO (Krug/Miller: what, for whom and the next step – straight away) -->
+<section class="hero">
+  <!-- Effekter: ljuskägla som följer musen + rutnät som lyser upp (styrs av script.js, avstängt vid "minska rörelse") -->
+  <div class="hero-fx" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="avail">Taking on new projects</p>
+      <h1>Websites that win your business <em>more customers</em>.</h1>
+      <p class="sub">AvW Design builds fast, mobile-friendly websites for small businesses – with online booking, clear pricing and everything your customers are looking for. Fixed price, and you own everything.</p>
+      <div class="cta">
+        <a class="btn acc" href="/test/contact/">Get a free quote</a>
+        <a class="btn line" href="/test/work/">See my work</a>
       </div>
-      <div class="devices">
+      <ul class="hero-points">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Fixed price</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Live in 1–4 weeks</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>English &amp; Swedish</li>
+      </ul>
+    </div>
+    <div class="devices">
       <!-- Fler demosidor som svävar bakom (bara dekoration) -->
-      <figure class="stack s1" aria-hidden="true"><img src="../images/ryden-bygg.jpg" width="1200" height="750" alt="" decoding="async"></figure>
-      <figure class="stack s2" aria-hidden="true"><img src="../images/tassbo-hunddagis.jpg" width="1200" height="750" alt="" decoding="async"></figure>
+      <figure class="stack s1" aria-hidden="true"><img src="/images/ryden-bygg.jpg" width="1200" height="750" alt="" decoding="async"></figure>
+      <figure class="stack s2" aria-hidden="true"><img src="/images/tassbo-hunddagis.jpg" width="1200" height="750" alt="" decoding="async"></figure>
       <div class="browser">
         <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>avwdesign.github.io/norrby-bilservice</em></div>
-        <img src="../images/norrby-bilservice.jpg" width="1200" height="750" alt="Norrby Bilservice home page with booking by licence plate" fetchpriority="high">
+        <img src="/images/norrby-bilservice.jpg" width="1200" height="750" alt="Norrby Bilservice home page with booking by licence plate" fetchpriority="high">
       </div>
       <ul class="chips" aria-hidden="true">
         <li class="chip c1"><svg class="i"><use href="#i-access"/></svg>WCAG 2.2 AA</li>
         <li class="chip c2"><svg class="i"><use href="#i-bolt"/></svg>Core Web Vitals</li>
         <li class="chip c3"><svg class="i"><use href="#i-cal"/></svg>Online booking</li>
       </ul>
-      <div class="phone"><img src="../images/urban-mobil.jpg" width="390" height="844" alt="Urban Cuts on a phone"></div>
+      <div class="phone"><img src="/images/urban-mobil.jpg" width="390" height="844" alt="Urban Cuts on a phone"></div>
     </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <h2 id="work-h">Six example sites</h2>
-          <p style="margin-top:.7rem">Different industries, different needs. Every site works for real, in English and Swedish. Click through and try them.</p>
-        </div>
-        <div class="arrows"><button id="prev" type="button" aria-label="Previous sites">←</button><button id="next" type="button" aria-label="Next sites">→</button></div>
-      </div>
-      <ul class="track" aria-label="Example sites, scroll sideways">
-        <li class="work">
-          <a class="case" href="https://avwdesign.github.io/norrby-bilservice/" style="--c:#13294b" aria-label="Norrby Bilservice home page"><span class="num">01 / 06</span><span class="frame"><img src="../images/norrby-bilservice.jpg" width="1200" height="750" alt="Norrby Bilservice home page" loading="lazy"></span><span class="mob"><img src="../images/norrby-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Car repair</span><span>Online booking</span></p>
-          <h3>Norrby Bilservice</h3>
-          <p>Booking starts in the first view: type your licence plate and pick a time. No account needed.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/norrby-bilservice/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/norrby-bilservice">Code</a></p>
-        </li>
-        <li class="work">
-          <a class="case" href="https://avwdesign.github.io/sodra-ik/" style="--c:#b81f2a" aria-label="Södra IK home page in red with the next home match"><span class="num">02 / 06</span><span class="frame"><img src="../images/sodra-ik.jpg" width="1200" height="750" alt="Södra IK home page in red with the next home match" loading="lazy"></span><span class="mob"><img src="../images/sodra-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Football club</span><span>Fixtures &amp; sign-up</span></p>
-          <h3>Södra IK</h3>
-          <p>A club site that looks like a match programme. Find your team, see fixtures and join online.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/sodra-ik/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/sodra-ik">Code</a></p>
-        </li>
-        <li class="work">
-          <a class="case" href="https://avwdesign.github.io/ryden-bygg/" style="--c:#24452f" aria-label="Rydén Bygg home page"><span class="num">03 / 06</span><span class="frame"><img src="../images/ryden-bygg.jpg" width="1200" height="750" alt="Rydén Bygg home page" loading="lazy"></span><span class="mob"><img src="../images/ryden-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Construction</span><span>Price calculator</span></p>
-          <h3>Rydén Bygg</h3>
-          <p>Builds trust first: fixed price, guarantee, real projects and a calculator for the ROT tax deduction.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/ryden-bygg/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/ryden-bygg">Code</a></p>
-        </li>
-        <li class="work">
-          <a class="case" href="https://avwdesign.github.io/urbancuts/" style="--c:#1e1b17" aria-label="Urban Cuts home page"><span class="num">04 / 06</span><span class="frame"><img src="../images/urban-cuts.jpg" width="1200" height="750" alt="Urban Cuts home page" loading="lazy"></span><span class="mob"><img src="../images/urban-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Barber shop</span><span>Premium design</span></p>
-          <h3>Urban Cuts</h3>
-          <p>A dark, elegant barber shop site where the atmosphere sells, and booking is two taps away.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/urbancuts/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/urbancuts">Code</a></p>
-        </li>
-        <li class="work">
-          <a class="case light" href="https://avwdesign.github.io/tassbo-hunddagis/" style="--c:#e6ddd0" aria-label="Tassbo Hunddagis home page"><span class="num">05 / 06</span><span class="frame"><img src="../images/tassbo-hunddagis.jpg" width="1200" height="750" alt="Tassbo Hunddagis home page" loading="lazy"></span><span class="mob"><img src="../images/tassbo-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Dog daycare</span><span>Booking</span></p>
-          <h3>Tassbo Hunddagis</h3>
-          <p>Shows owners their dog is safe: small groups, a typical day, and a free trial day one click away.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/tassbo-hunddagis/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/tassbo-hunddagis">Code</a></p>
-        </li>
-        <li class="work">
-          <a class="case" href="https://avwdesign.github.io/vvskungarna/" style="--c:#0a62c4" aria-label="VVS KUNGARNA home page"><span class="num">06 / 06</span><span class="frame"><img src="../images/vvskungarna.jpg" width="1200" height="750" alt="VVS KUNGARNA home page" loading="lazy"></span><span class="mob"><img src="../images/vvs-mobil.jpg" width="390" height="844" alt="" loading="lazy"></span><span class="open">Open site ↗</span></a>
-          <p class="meta"><span>Plumbing</span><span>Staff portal</span></p>
-          <h3>VVS KUNGARNA</h3>
-          <p>Customers book a visit online, and the job lands in a staff portal all the way to the invoice.</p>
-          <p class="links"><a class="go" href="https://avwdesign.github.io/vvskungarna/">Visit site ↗</a><a class="link" href="https://github.com/avwdesign/vvskungarna">Code</a></p>
-        </li>
-      </ul>
-      <p class="note">These are concept projects: the businesses are made up, but every feature works.</p>
-    </div>
-  </section>
+<div class="strip" aria-label="Always included">
+  <ul class="wrap">
+    <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Mobile first</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Fast loading</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-access"/></svg>Accessible (WCAG 2.2)</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Found on Google</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Booking &amp; forms</li>
+  </ul>
+</div>
 
-  <section class="block" id="pricing" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="price-h">Fixed price, no hourly billing</h2>
-        <p>Always included: works on phones, loads fast, accessible (WCAG 2.2), set up for Google, and the code and domain are yours.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <p class="tag"></p>
-          <h3>Start</h3>
-          <p class="price">€349 <small>one-off</small></p>
-          <p class="for">A clear one-page site. Ready in about a week.</p>
-          <ul>
-            <li>One page, up to 6 sections</li>
-            <li>Contact form and tap-to-call</li>
-            <li>Basic Google set-up</li>
-            <li>1 round of changes</li>
-          </ul>
-          <a class="btn line" href="#contact" data-plan="Start">Choose Start</a>
-        </article>
-        <article class="plan pick">
-          <p class="tag">Most clients choose this</p>
-          <h3>Standard</h3>
-          <p class="price">€599 <small>one-off</small></p>
-          <p class="for">Bookings and enquiries through the site. About two weeks.</p>
-          <ul>
-            <li>Everything in Start</li>
-            <li>Booking or quote request in steps</li>
-            <li>Price list or price calculator</li>
-            <li>Edit your own text and photos</li>
-            <li>2 rounds of changes</li>
-          </ul>
-          <a class="btn acc" href="#contact" data-plan="Standard">Choose Standard</a>
-        </article>
-        <article class="plan">
-          <p class="tag"></p>
-          <h3>Premium</h3>
-          <p class="price">€890 <small>one-off</small></p>
-          <p class="for">Several pages, two languages, copy written for you. 3–4 weeks.</p>
-          <ul>
-            <li>Everything in Standard</li>
-            <li>Copywriting and several pages</li>
-            <li>Connection to a booking system</li>
-            <li>3 rounds of changes</li>
-          </ul>
-          <a class="btn line" href="#contact" data-plan="Premium">Choose Premium</a>
-        </article>
-      </div>
-      <div class="care">
-        <div><b>Monthly care, if you want it</b><p>Someone who keeps the site safe and makes changes for you.</p></div>
-        <div><b>Basic · €35/month</b><p>Security, updates, backups and small text changes.</p></div>
-        <div><b>Plus · €79/month</b><p>Basic plus up to an hour of changes and a visitor report.</p></div>
-      </div>
-      <p class="note">Payment: 50% at the start, 50% at launch. A 30-day follow-up is always included.</p>
+<!-- SERVICES -->
+<section id="services" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Services</p>
+      <h2>Everything your website needs – from one person</h2>
+      <p class="lead">No need to juggle a designer, a developer and an SEO consultant. I handle the whole chain and explain everything in plain language.</p>
     </div>
-  </section>
+    <!-- Tjänster som bento-rutor (sektion 19 i style.css) -->
+    <div class="bento">
+      <article class="bx b1"><span class="num">01</span><h3>New website</h3><p>Design and code from scratch, shaped around your customers. Mobile first, fast and easy to find your way around.</p>
+        <div class="viz" aria-hidden="true"><div class="wire"><i></i><i></i><i></i><div class="row"><i></i><i></i><i></i></div><i class="btnx"></i></div>
+          <div class="term">$ deploy <b>yoursite</b> … ✓ live</div></div></article>
+      <article class="bx b2"><span class="num">02</span><h3>Booking &amp; forms</h3><p>Online booking, quote requests or a price calculator – so visitors become customers even when you can't answer the phone.</p>
+        <div class="viz" aria-hidden="true"><div class="cal"><span>08</span><span>09</span><span>10</span><span class="pick">11</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div><div class="toast">New booking · Tue 11:00</div></div></article>
+      <article class="bx b3"><span class="num">03</span><h3>Found on Google</h3><p>The right titles, structured data and help with your Google Business Profile, so local customers find you.</p>
+        <div class="viz" aria-hidden="true"><div class="search">⌕ <span>barber near me</span></div><div class="res"><b>Your Business – book online</b>yoursite.com</div></div></article>
+      <article class="bx b4"><span class="num">04</span><h3>Care &amp; updates</h3><p>Updates, backups and changes every month, so your site stays current and secure.</p>
+        <div class="viz graph" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="gg"><stop offset="0" stop-color="#e4572e"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path d="M0 50 L30 44 L60 48 L90 30 L120 36 L150 22 L180 28 L210 14 L240 20 L270 8 L300 12"/></svg>
+          <div class="kpi"><span>Backup <b>✓ 03:00</b></span><span>Updates <b>✓</b></span><span>SSL <b>✓</b></span></div></div></article>
+    </div>
+  </div>
+</section>
 
-  <section class="block dark" id="how" aria-labelledby="how-h">
-    <div class="wrap how">
-      <div>
-        <h2 id="how-h" style="margin-bottom:2rem">How it works</h2>
-        <ol class="steps">
-          <li><h3>A free call</h3><p>20 minutes about your customers and what the site needs to do.</p><span class="when">Day 1</span></li>
-          <li><h3>Sketch and fixed price</h3><p>Nothing starts until you say yes.</p><span class="when">Within 2 days</span></li>
-          <li><h3>Build</h3><p>Follow the site through a link and give feedback as it grows.</p><span class="when">1–4 weeks</span></li>
-          <li><h3>Launch and follow-up</h3><p>Live with your domain and Google set up. We check results after 30 days.</p><span class="when">+30 days</span></li>
-        </ol>
-      </div>
-      <aside class="me" id="about" aria-label="About me">
-        <div class="mono" aria-hidden="true">AvW</div>
-        <h3>You talk to the person who builds your site</h3>
-        <p>AvW Design is me: one web designer, no sales team and no middlemen. I started because I kept seeing small businesses with sites that were slow, hard to use on a phone and impossible to update.</p>
-        <p>I explain everything in plain language and only promise what I can deliver.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="block" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-grid">
-      <div>
-        <h2 id="faq-h">Questions</h2>
-        <p class="note" style="font-size:1rem">Something else? <a class="link" href="#contact">Ask me</a>.</p>
-      </div>
-      <div class="faq">
-        <details><summary>Can I change text and photos myself?</summary><p>Yes. From the Standard package you get a simple editor: you log in with your email and change text, prices and photos yourself, no code. Bigger changes I do for you.</p></details>
-        <details><summary>How long does it take?</summary><p>One to four weeks depending on the package. What usually decides it is how quickly the text and photos are ready.</p></details>
-        <details><summary>What do I need to give you?</summary><p>Your logo, photos (your own sell best), prices, contact details and a few notes about your business. I help with the rest.</p></details>
-        <details><summary>Do I own the website?</summary><p>Yes. The code, the copy and the domain are yours. If you ever switch provider, you take everything with you.</p></details>
-        <details><summary>What does hosting cost?</summary><p>Simple sites can be hosted for free. What you pay for is the domain, often around €10–15 a year.</p></details>
-        <details><summary>Are the example sites real clients?</summary><p>No, they are concept projects that show what I can build. The businesses are made up, but the features really work.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="block dark" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact">
-      <div>
-        <h2 id="contact-h">Tell me about your business</h2>
-        <p class="lead">I reply with a proposal and a fixed price, usually within a day.</p>
-        <ul>
-          <li>The first call is free and without obligation</li>
-          <li>English or Swedish, clients anywhere</li>
-        </ul>
-      </div>
-      <form class="form" id="contact-form" novalidate>
-        <div class="two">
-          <div class="f"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name"><span class="err"></span></div>
-          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
-        </div>
-        <div class="two">
-          <div class="f"><label for="company">Company or website <span class="opt">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"></div>
-          <div class="f"><label for="package">Package</label><select id="package" name="package"><option>Not sure yet</option><option>Start</option><option>Standard</option><option>Premium</option></select></div>
-        </div>
-        <div class="f"><label for="message">About the project</label><textarea id="message" name="message" rows="4" placeholder="For example: I run a hair salon and want customers to book online."></textarea><span class="err"></span></div>
-        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn acc" type="submit">Send enquiry</button>
-        <p class="st" id="form-status" role="status"></p>
-        <p class="fine">Your details are only used to answer you. Read the <a href="../privacy.html">privacy notice</a>.</p>
-      </form>
-    </div>
-  </section>
+<section class="band">
+  <div class="wrap band-in">
+    <div><h2>Ready to get started?</h2><p>Tell me about your business and you'll get a proposal with a fixed price, usually within a day.</p></div>
+    <div class="band-cta"><a class="btn acc" href="/test/contact/">Get a free quote</a><a class="band-next" href="/test/work/">Next: Work <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>© <span class="y">2026</span> AvW Design · In start-up, not yet a registered company</p>
+    <a class="logo" href="/test/"><img src="/images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
+      <li><a href="/test/work/">Work</a></li>
+      <li><a href="/test/pricing/">Pricing</a></li>
+      <li><a href="/test/contact/">Contact</a></li>
       <li><a href="https://github.com/avwdesign">GitHub</a></li>
-      <li><a href="../privacy.html">Privacy</a></li>
-      <li><a href="sv/" hreflang="sv" lang="sv">Svenska</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/test/sv/" hreflang="sv" lang="sv">Svenska</a></li>
     </ul>
+    <p>© <span class="y"></span> AvW Design · In start-up, not yet a registered company.</p>
   </div>
 </footer>
 </body>
