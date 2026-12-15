@@ -641,9 +641,8 @@ body[class^="p-"] main { margin-top: calc(-1 * var(--header-h) - 1px); }
 body[class^="p-"] main > section:first-child { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)); }
 @media (min-width: 900px) { .only-m { display: none; } #menu a { color: #c6cad6; } }
 
-/* Undersidornas topp: samma rutnät och runda orange glöd som startsidan */
-.top { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(34rem 26rem at 88% 20%, rgba(228, 87, 46, .34), transparent 70%), radial-gradient(40rem 22rem at 30% -10%, rgba(99, 102, 241, .28), transparent 70%), var(--night); color: var(--on-dark); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.top::before, #contact::before, #kontakt::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--night-line) 1px, transparent 1px), linear-gradient(90deg, var(--night-line) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+/* Undersidornas topp: samma .hero som startsidan, men lägre */
+.hero.top { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 .top h1, .contact h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); max-width: 17ch; }
 .top .lead { color: #c3c7d3; margin-top: 1.1rem; }
 .contact h1 { margin-bottom: 1.1rem; }
@@ -681,6 +680,37 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 .end .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 2rem; }
 .end .lead { margin-top: .5rem; }
 .end { border-bottom: 1px solid var(--night-line); }
+
+/* Mörka avsnitt på alla sidor: samma rutnät och glöd som toppen */
+.dark { position: relative; isolation: isolate; overflow: hidden; background-image: radial-gradient(36rem 26rem at 96% 0%, rgba(228, 87, 46, .2), transparent 70%), radial-gradient(40rem 28rem at 0% 100%, rgba(99, 102, 241, .2), transparent 70%); }
+.dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--night-line) 1px, transparent 1px), linear-gradient(90deg, var(--night-line) 1px, transparent 1px); background-size: 56px 56px; background-position: center top; opacity: .75; }
+.dark .work h3, .dark .steps h3, .dark .care h3 { color: #fff; }
+.dark .work p, .dark .steps p, .dark .care p { color: #b4b9c9; }
+.dark .work-list .i, .dark .steps li::before { color: var(--accent-2); }
+.dark .tag { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #c6cad6; }
+.dark .tag.concept { background: rgba(255, 154, 77, .12); border-color: rgba(255, 154, 77, .35); color: #ffb57d; }
+.dark .work .btn:not(.line) { background: #fff; border-color: #fff; color: var(--ink); }
+.dark .steps li { border-top-color: rgba(255, 255, 255, .18); }
+.dark .steps .when { background: rgba(255, 255, 255, .1); color: var(--on-dark); }
+.dark .care { margin: 0; padding: 0; background: none; border: 0; }
+.dark .care h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.dark .care-opt { background: #111833; border-color: rgba(255, 255, 255, .14); padding: 1.5rem; }
+.p-about .principles { margin-top: 0; }
+
+/* Tjänstesidan: en tjänst per avsnitt, vitt och mörkt om vartannat */
+.sv .wrap { display: grid; gap: 2rem 4rem; align-items: center; }
+.sv h2 { margin-bottom: .8rem; }
+.sv .bx { background: var(--night); padding: 1.1rem; display: block; grid-column: auto; grid-row: auto; }
+.dark.sv .bx { background: #111833; }
+.sv .viz { margin: 0; font-size: .8rem; min-height: 13rem; display: flex; flex-direction: column; justify-content: center; }
+.sv .viz.graph { flex-direction: row; align-items: center; }
+.sv .cal span { height: 36px; font-size: .78rem; }
+.cost { font-weight: 600; max-width: 38rem; }
+.always { display: grid; gap: 0 3rem; border-top: 1px solid #cfd1d8; }
+.always li { padding: 1.1rem 0; border-bottom: 1px solid #cfd1d8; }
+.always b { display: block; font-size: 1.1rem; }
+.always span { color: var(--muted); }
+@media (min-width: 900px) { .sv .wrap { grid-template-columns: 1.1fr 1fr; } .sv.dark .bx { order: -1; } .always { grid-template-columns: 1fr 1fr; } }
 
 /* Arbetssidan: alla syns direkt i två kolumner */
 .works { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; overflow: visible; gap: 3.5rem 2.5rem; padding: 0; }

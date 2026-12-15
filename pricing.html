@@ -6,8 +6,8 @@
   <title>Website pricing from €349 | AvW Design</title>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Ändrar du style.css eller script.js: höj siffran efter ?v= så att besökarna får den nya direkt -->
-  <link rel="stylesheet" href="style.css?v=2026121504">
-  <script src="script.js?v=2026121504" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026121505">
+  <script src="script.js?v=2026121505" defer></script>
   <meta name="description" content="Three fixed-price packages: €349, €599 and €890. Monthly care from €35. You own the code and the domain.">
   <meta name="theme-color" content="#0b1024">
   <link rel="canonical" href="https://avwdesign.github.io/pricing.html">
@@ -51,7 +51,7 @@
       <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Menu</button>
       <ul id="menu">
         <li><a href="work.html">Work</a></li>
-        <li><a href="./#services">Services</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="pricing.html" class="active" aria-current="page">Pricing</a></li>
         <li><a href="about.html">About</a></li>
         <li class="only-m"><a href="contact.html">Contact</a></li>
@@ -63,7 +63,8 @@
 </header>
 
 <main id="main">
-<section class="top">
+<section class="hero top">
+  <div class="hero-fx" aria-hidden="true"></div>
   <div class="wrap">
     <h1><em>Fixed price</em>, no hours ticking away</h1>
     <p class="lead">Pick the package that fits. You know exactly what it costs before we start.</p>
@@ -120,7 +121,11 @@
       </article>
     </div>
 
-    <div class="care">
+    <p class="note">Every package: a 30-day follow-up with suggestions for improvement, and you own the code and the domain. Payment: 50% at the start and 50% at launch.</p>
+  </div>
+</section>
+<section class="dark">
+  <div class="wrap"><div class="care">
       <div>
         <h3>Monthly care</h3>
         <p>Optional. Your site stays secure and up to date, and you have someone to call when something needs changing.</p>
@@ -130,8 +135,10 @@
         <div class="care-opt"><b>Plus <span>€79/mo</span></b><p>Everything in Basic, up to one hour of changes a month and a visitor report.</p></div>
       </div>
     </div>
-    <p class="note">Every package: a 30-day follow-up with suggestions for improvement, and you own the code and the domain. Payment: 50% at the start and 50% at launch.</p>
-  </div>
+    </div>
+</section>
+<section>
+  <div class="wrap faq-grid"><div class="head"><h2>Common questions about price</h2></div><div class="faq"><details><summary>What does it cost to keep the site online?</summary><p>Simple sites can be hosted for free on services like GitHub Pages or Netlify. What you pay for is the domain, often from around €10–15 a year.</p></details><details><summary>Do I own the website?</summary><p>Yes. The code, the copy and the domain are yours. If you ever switch provider, you take everything with you.</p></details><details><summary>How long does it take?</summary><p>Between one and four weeks depending on the package. What usually decides it is how quickly the text and photos are ready.</p></details></div></div>
 </section>
 <section class="end dark">
   <div class="wrap">
@@ -146,6 +153,7 @@
     <a class="logo" href="./"><img src="images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
       <li><a href="work.html">Work</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="pricing.html">Pricing</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>

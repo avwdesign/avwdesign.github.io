@@ -144,7 +144,7 @@ $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
 
 /* 7. HERO-EFFEKTER: ljuskägla som följer musen och lätt 3D-lutning.
    Bara på datorer med mus, och aldrig om besökaren har valt "minska rörelse". */
-const hero = $(".hero");
+const hero = $(".hero"); // startsidans hero eller undersidans topp
 const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (hero && fine && !calm) {
@@ -262,7 +262,7 @@ if (hero && fxBox) {
    Fyra skärmar (webbläsaren, två bakre kort och mobilen) tar var sin plats
    i en rullande kö, så samma sida syns aldrig på två skärmar samtidigt.
    Adressen "skrivs" in i webbläsaren. Stängs av vid "minska rörelse". */
-const shot = $(".hero .browser img");
+const shot = $(".devices .browser img");
 const bar = $(".hero .browser-bar em");
 const back1 = $(".hero .s1 img");
 const back2 = $(".hero .s2 img");

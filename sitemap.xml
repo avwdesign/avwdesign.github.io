@@ -84,4 +84,18 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/integritet.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/privacy.html"/>
   </url>
+  <url>
+    <loc>https://avwdesign.github.io/services.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/tjanster.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/services.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/sv/tjanster.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/tjanster.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/services.html"/>
+  </url>
 </urlset>
