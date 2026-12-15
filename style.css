@@ -770,3 +770,10 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 .p-home .b1 .wire i:nth-child(2) { height: 28px; }
 @media (min-width: 640px) { .cat ul { grid-template-columns: 1fr 1fr; } .who-g { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .cat { grid-template-columns: 15rem 1fr; } .tri { grid-template-columns: repeat(3, 1fr); } .p-serv .top h1 { max-width: 19ch; } }
+
+/* 24. PRISER: "Kontakta för pris" och listan över det som alltid ingår */
+.plan .amount.ask { font-size: clamp(1.7rem, 2.6vw, 1.95rem); min-height: clamp(2.3rem, 4vw, 2.8rem); align-items: center; }
+.inc { margin-top: 3.5rem; }
+.inc .more { margin-top: .8rem; }
+.inc .more a, .cat-h p a { font-weight: 600; color: var(--accent-text); }
+@media (min-width: 900px) { .pk li { grid-template-columns: 9rem 1fr 15rem 11rem; } }

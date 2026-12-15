@@ -71,7 +71,10 @@ if (moved && document.body.classList.contains("p-home")) location.replace(moved 
 
 /* 4. FÖRVALT PAKET: knapparna på prissidan länkar till kontaktsidan med ?paket=Standard */
 const plan = new URLSearchParams(location.search).get("paket");
-if ($("#package") && ["Start", "Standard", "Premium"].includes(plan)) $("#package").value = plan;
+if ($("#package") && plan) {
+  const o = [...$("#package").options].find((x) => x.value === plan || x.dataset.plan === plan);
+  if (o) o.selected = true;
+}
 
 /* 5. KONTAKTFORMULÄR
    Sidan har ingen egen server, så meddelandet skickas via tjänsten Web3Forms (web3forms.com)
