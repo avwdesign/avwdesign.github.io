@@ -200,16 +200,16 @@ if (hero && fxBox) {
     W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(85, Math.max(28, (W * H) / 15000)));
+    const n = Math.round(Math.min(26, Math.max(9, (W * H) / 34000)));
     pts = Array.from({ length: n }, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.26,
+      vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
     }));
   };
 
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    const L = 140;
+    const L = 190;
     for (const p of pts) {
       if (!calm) {
         p.x += p.vx; p.y += p.vy;
@@ -217,7 +217,7 @@ if (hero && fxBox) {
         if (p.y < 0 || p.y > H) p.vy *= -1;
         if (mouse) { // dras svagt mot musen
           const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
-          if (d < 220 && d > 1) { p.x += dx / d * 0.25; p.y += dy / d * 0.25; }
+          if (d < 220 && d > 1) { p.x += dx / d * 0.12; p.y += dy / d * 0.12; }
         }
       }
     }

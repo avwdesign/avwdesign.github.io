@@ -16,6 +16,7 @@
   --ink: #f1f0ec; --muted: #aab1c6;
   --line: rgba(190, 203, 240, .17); --line-2: #69739a;
   --accent: #bf4621;   /* knapp, vit text 5:1 */
+  --logo: #e4572e;     /* exakt loggans orange: rubrikdetaljer */
   --warm: #f39a72;     /* samma orange, ljusare: text och linjer */
   --ok: #7fd6a4; --error: #ffa394;
   --pad: 1.25rem; --r: 6px; --header-h: 68px;
@@ -32,6 +33,9 @@ ul, ol { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { line-height: 1.12; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.04; letter-spacing: -.03em; }
+/* Logotypens orange: ett ord i h1, ett kort streck vid h2. Inte båda */
+h1 em { font-style: normal; color: var(--logo); }
+.head h2::before, .split h2::before, .ruled h2::before, .end h2::before { content: ""; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; background: var(--logo); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 h3 { font-size: 1.15rem; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
@@ -57,7 +61,11 @@ section { padding-block: var(--sec); }
 .top h1 { max-width: 18ch; font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
 
 /* ---------- 2. MENY OCH KNAPPAR ---------- */
-header.site { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); transition: transform .4s ease; }
+header.site { position: sticky; top: 0; z-index: 50; background: transparent; border-bottom: 1px solid transparent; transition: transform .4s ease, background-color .3s, border-color .3s; }
+/* Menyn ligger genomskinlig ovanpå toppen och får färg först när man scrollar */
+header.site.scrolled, header.site:has(#menu.open) { background: var(--bg); border-bottom-color: var(--line); }
+body[class^="p-"] main { margin-top: calc(-1 * var(--header-h) - 1px); }
+body[class^="p-"] main > section:first-of-type { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)); }
 header.site.hide { transform: translateY(-100%); }
 .nav { position: relative; display: flex; align-items: center; gap: 1rem; min-height: var(--header-h); }
 .logo { display: flex; align-items: center; gap: .6rem; margin-right: auto; text-decoration: none; font-weight: 650; font-size: 1.1rem; white-space: nowrap; }
@@ -77,15 +85,14 @@ header.site.hide { transform: translateY(-100%); }
 
 /* ---------- 3. STARTSIDAN ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2.5rem, 6vw, 5rem); }
-/* Norrskenet: orange, turkos, indigo och en aning lila, driver långsamt */
-.hero { background: linear-gradient(#0b1024 55%, var(--bg-low)); }
-.aurora { position: absolute; inset: 0; z-index: -2; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
-.aurora::before, .aurora::after { content: ""; position: absolute; inset: -15%; filter: blur(40px); }
-.aurora::before { background: radial-gradient(34% 34% at 36% 12%, rgba(80, 100, 235, .42), transparent 72%), radial-gradient(34% 32% at 56% 80%, rgba(45, 190, 190, .3), transparent 72%); animation: drift 28s ease-in-out infinite alternate; }
-.aurora::after { background: radial-gradient(34% 34% at 74% 32%, rgba(228, 95, 52, .42), transparent 72%), radial-gradient(28% 30% at 90% 72%, rgba(130, 90, 220, .32), transparent 72%); animation: drift 36s ease-in-out infinite alternate-reverse; }
+/* Bakgrunden: rutnät, en stor rund orange glöd bakom skärmarna och lite indigo. Andas långsamt */
+.hero { background: linear-gradient(var(--bg) 60%, var(--bg-low)); }
+.aurora { position: absolute; inset: 0; z-index: -2; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.aurora::before { content: ""; position: absolute; inset: 0; z-index: 1; background-image: linear-gradient(rgba(190, 203, 240, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(190, 203, 240, .1) 1px, transparent 1px); background-size: 56px 56px; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 80% 75% at 58% 42%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 80% 75% at 58% 42%, #000 25%, transparent 78%); }
+.aurora::after { content: ""; position: absolute; right: -8rem; top: 50%; width: min(52rem, 130vw); aspect-ratio: 1; margin-top: max(-26rem, -65vw); border-radius: 50%; background: radial-gradient(closest-side, rgba(228, 87, 46, .42), rgba(228, 87, 46, .27) 42%, rgba(120, 80, 190, .15) 70%, transparent); animation: breathe 24s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: none; } to { transform: translate(-2.5rem, 1rem) scale(1.07); } }
 /* Nätet som dras mot musen (script.js 8), svagare bakom texten */
 .hero-net { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .45), #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .45), #000 60%); }
-@keyframes drift { from { transform: translate(-3%, -1%) rotate(-5deg); } to { transform: translate(4%, 3%) rotate(3deg); } }
 .hero-grid { display: grid; gap: 2.75rem; align-items: center; }
 .hero .sub { font-size: 1.15rem; color: #c8cede; max-width: 33rem; margin: 1.3rem 0 1.8rem; }
 .facts { margin-top: 1.4rem; color: var(--muted); font-size: .98rem; }
