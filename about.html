@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-hero="mork">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About me and how I work | AvW Design</title>
-  <link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ändrar du style.css eller script.js: höj siffran efter ?v= så att besökarna får den nya direkt -->
+  <link rel="stylesheet" href="style.css?v=2026121504">
+  <script src="script.js?v=2026121504" defer></script>
   <meta name="description" content="You talk directly to the person building your website. Here is how it works, from first call to finished site.">
   <meta name="theme-color" content="#0b1024">
   <link rel="canonical" href="https://avwdesign.github.io/about.html">
@@ -26,19 +27,38 @@
 </head>
 <body class="p-about">
 <a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="./" aria-label="AvW Design, home"><img src="images/logo.svg" width="36" height="36" alt="">AvW Design</a>
     <nav aria-label="Main menu">
-      <button class="tg" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Menu</button>
       <ul id="menu">
         <li><a href="work.html">Work</a></li>
+        <li><a href="./#services">Services</a></li>
         <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li class="only-m"><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <a class="lang" href="sv/om.html" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
+    <a class="btn acc sm nav-cta" href="contact.html">Get a quote</a>
   </div>
 </header>
 
@@ -48,44 +68,54 @@
     <h1>You talk <em>directly</em> to the person building it</h1>
   </div>
 </section>
-<!-- Lägg gärna in ett riktigt foto av dig här (images/jag.jpg) -->
-<section>
-  <div class="wrap split me">
-    <div class="prose"><p>Hi! I'm the person behind AvW Design. I started building websites because I kept seeing the same thing: small businesses with sites that were slow, awkward on a phone or impossible to update, while their customers were searching on their phones.</p><p>AvW Design is new and growing step by step. That means you get my full attention, a fixed price and a site built with the methods the best people in the field recommend, not a template.</p></div>
-    <ul class="plain">
-        <li>You talk to me directly, no middlemen</li>
-        <li>I explain everything in plain language</li>
-        <li>English and Swedish, clients anywhere</li>
+<section id="about" class="about-sec">
+  <div class="wrap about">
+    <figure class="about-photo">
+      <div class="monogram" aria-hidden="true">AvW</div>
+      <figcaption>Founder, AvW Design</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>A web designer you can actually <em>talk to</em>.</h2>
+      <p class="lead">Hi! I'm the person behind AvW Design. I started building websites because I kept seeing the same thing: small businesses with sites that were slow, awkward on a phone or impossible to update, while their customers were searching on their phones.</p>
+      <p class="about-text">AvW Design is new and growing step by step. That means you get my full attention, a fixed price and a site built with the methods the best people in the field recommend, not a template.</p>
+      <ul class="about-facts">
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>You talk to me directly, no middlemen</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>I explain everything in plain language</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>English and Swedish, clients anywhere</li>
       </ul>
+    </div>
   </div>
 </section>
-<section class="ruled">
+<section id="process">
   <div class="wrap">
-    <h2>From first call to finished site</h2>
+    <div class="head">
+      <p class="eyebrow">Process</p>
+      <h2>From first call to finished site</h2>
+    </div>
     <ol class="steps">
       <li><h3>Call</h3><p>A free 20-minute video call. We talk about your customers, your goals and what the site needs to do.</p><span class="when">Day 1</span></li>
       <li><h3>Proposal &amp; fixed price</h3><p>You get a sketch and a written price. Nothing starts until you say yes.</p><span class="when">Within 2 days</span></li>
       <li><h3>Build</h3><p>Follow the site through a link as it takes shape, and give feedback along the way.</p><span class="when">1–4 weeks</span></li>
       <li><h3>Launch</h3><p>The site goes live, with your domain and Google connected. After 30 days we review how it's going.</p><span class="when">+ follow-up</span></li>
     </ol>
-  </div>
-</section>
-<section class="ruled">
-  <div class="wrap split">
-    <h2>Built on research, not guesswork</h2>
-    <ul class="prin">
-        <li><b>Clear in five seconds</b><span>Visitors should instantly see what you offer and how to book (Steve Krug).</span></li>
-        <li><b>Mobile first</b><span>Most people search on their phone, so the site is designed for thumbs first (Luke Wroblewski).</span></li>
-        <li><b>Works for everyone</b><span>Built to WCAG 2.2 AA, so people using screen readers can book too.</span></li>
-        <li><b>Fast</b><span>Measured against Google's Core Web Vitals. Fast sites rank and sell better.</span></li>
-        <li><b>Honest content</b><span>No fake reviews or made-up urgency, only what's true.</span></li>
-        <li><b>You own everything</b><span>The code and the domain are yours. No lock-in to an expensive platform.</span></li>
+
+    <div class="principles">
+      <h3>Built on research, not guesswork</h3>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><b>Clear in five seconds</b><span>Visitors should instantly see what you offer and how to book (Steve Krug).</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><b>Mobile first</b><span>Most people search on their phone, so the site is designed for thumbs first (Luke Wroblewski).</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-access"/></svg><b>Works for everyone</b><span>Built to WCAG 2.2 AA, so people using screen readers can book too.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><b>Fast</b><span>Measured against Google's Core Web Vitals. Fast sites rank and sell better.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><b>Honest content</b><span>No fake reviews or made-up urgency, only what's true.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><b>You own everything</b><span>The code and the domain are yours. No lock-in to an expensive platform.</span></li>
       </ul>
+    </div>
   </div>
 </section>
-<section class="end">
+<section class="end dark">
   <div class="wrap">
-    <div><h2>Tell me what you need</h2><p class="lead">You get a proposal and a fixed price. The first call is free.</p></div>
+    <div><h2>Shall we build <em>your site</em>?</h2><p class="lead">You get a proposal and a fixed price. The first call is free.</p></div>
     <a class="btn acc" href="contact.html">Get a free quote</a>
   </div>
 </section>
@@ -93,7 +123,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© <span class="y">2026</span> AvW Design. In start-up, not yet a registered company.</p>
+    <a class="logo" href="./"><img src="images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
       <li><a href="work.html">Work</a></li>
       <li><a href="pricing.html">Pricing</a></li>
@@ -103,6 +133,7 @@
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="sv/om.html" hreflang="sv" lang="sv">Svenska</a></li>
     </ul>
+    <p>© <span class="y">2026</span> AvW Design. In start-up, not yet a registered company.</p>
   </div>
 </footer>
 </body>

@@ -1,7 +1,7 @@
 // =========================================================
 // AVW DESIGN – FUNKTIONER (samma fil för engelska och svenska)
-// 1. Mobilmeny  2. Sidhuvud vid scroll  3. Gamla länkar  4. Förvalt paket
-// 5. Kontaktformulär (Web3Forms)  6. Årtal  7. Bildbyte i heron  8. Nätet i heron
+// 1. Mobilmeny  2. Sidhuvud vid scroll  3. Gamla länkar
+// 4. Förvalt paket  5. Kontaktformulär (skickas via Web3Forms)  6. Årtal
 // =========================================================
 
 const $ = (s) => document.querySelector(s);
@@ -54,8 +54,8 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 /* 3. GAMLA LÄNKAR (#priser, #contact ...) från när allt låg på en sida */
-const OLD = SV ? { arbeten: "arbeten", priser: "priser", process: "om", om: "om", fragor: "kontakt", kontakt: "kontakt" }
-  : { work: "work", pricing: "pricing", process: "about", about: "about", faq: "contact", contact: "contact" };
+const OLD = SV ? { priser: "priser", om: "om", fragor: "kontakt", kontakt: "kontakt" }
+  : { pricing: "pricing", about: "about", faq: "contact", contact: "contact" };
 const moved = OLD[location.hash.slice(1)];
 if (moved && document.body.classList.contains("p-home")) location.replace(moved + ".html");
 
@@ -136,61 +136,53 @@ form.addEventListener("submit", async (e) => {
     sendBtn.disabled = false;
   }
 });
+
 }
 
 /* 6. ÅRTAL */
 $$(".y").forEach((e) => (e.textContent = new Date().getFullYear()));
 
-/* 7. HERON visar demosidorna i tur och ordning, en lugn övertoning var 10:e sekund.
-   Pausas när musen eller fokus är på bilden. Stängs av vid "minska rörelse".
-   Ny demosida? Lägg till en rad: [adress, datorbild, mobilbild, namn] */
-const show = $("#show");
-if (show && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const sites = [
-    ["norrby-bilservice", "norrby-bilservice", "norrby-mobil", "Norrby Bilservice"],
-    ["tassbo-hunddagis", "tassbo-hunddagis", "tassbo-mobil", "Tassbo Hunddagis"],
-    ["ryden-bygg", "ryden-bygg", "ryden-mobil", "Rydén Bygg"],
-    ["urbancuts", "urban-cuts", "urban-mobil", "Urban Cuts"],
-    ["vvskungarna", "vvskungarna", "vvs-mobil", "VVS KUNGARNA"],
-    ["sodra-ik", "sodra-ik", "sodra-mobil", "Södra IK"]
-  ];
-  const big = show.querySelector(".big"), mob = show.querySelector(".mob"), cap = show.querySelector(".cap b");
-  const dir = big.querySelector("img").getAttribute("src").replace(/[^/]*$/, "");
-  const load = async (src, alt) => {
-    const img = big.querySelector("img").cloneNode();
-    img.removeAttribute("fetchpriority"); img.src = dir + src + ".jpg"; img.alt = alt; img.className = "in";
-    await img.decode();
-    return img;
-  };
-  // Den nya bilden läggs ovanpå och tonar in, så rutan aldrig blir tom
-  const fade = (box, img) => {
-    const cur = box.querySelector("img");
-    box.append(img); img.offsetWidth; img.classList.add("on");
-    setTimeout(() => { cur.remove(); img.className = ""; }, 1300);
-  };
-  let k = 0;
-  setInterval(async () => {
-    if (document.hidden || show.matches(":hover, :focus-within")) return;
-    const n = (k + 1) % sites.length, [path, d, m, name] = sites[n];
-    try {
-      const [a, b] = await Promise.all([load(d, name), load(m, "")]);
-      fade(big, a); fade(mob, b);
-    } catch { return; }
-    k = n; big.href = "https://avwdesign.github.io/" + path + "/"; cap.textContent = name;
-  }, 10000);
+/* 7. HERO-EFFEKTER: ljuskägla som följer musen och lätt 3D-lutning.
+   Bara på datorer med mus, och aldrig om besökaren har valt "minska rörelse". */
+const hero = $(".hero");
+const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (hero && fine && !calm) {
+  const devices = $(".devices");
+  let raf = 0;
+  hero.addEventListener("pointermove", (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty("--mx", x + "px");
+      hero.style.setProperty("--my", y + "px");
+      hero.style.setProperty("--fx-on", "1");
+      if (devices) {
+        const d = devices.getBoundingClientRect();
+        const nx = (e.clientX - (d.left + d.width / 2)) / r.width;   // ca -0.5 … 0.5
+        const ny = (e.clientY - (d.top + d.height / 2)) / r.height;
+        devices.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
+        devices.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
+      }
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--fx-on", "0");
+    if (devices) { devices.style.setProperty("--rx", "0deg"); devices.style.setProperty("--ry", "0deg"); }
+  });
 }
 
-const hero = $(".hero");
-const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* 8. PARTIKELNÄT i heron: prickar som rör sig och binds ihop med linjer,
    och dras mot muspekaren. Pausas när heron inte syns eller fliken är dold.
    Vid "minska rörelse" ritas en stilla bild. */
-const fxBox = $(".aurora");
+const fxBox = $(".hero-fx");
 if (hero && fxBox) {
   const cv = document.createElement("canvas");
   cv.className = "hero-net";
-  fxBox.after(cv);
+  fxBox.appendChild(cv);
   const ctx = cv.getContext("2d");
   let W = 0, H = 0, pts = [], mouse = null, onScreen = true, running = false;
 
@@ -200,16 +192,16 @@ if (hero && fxBox) {
     W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(26, Math.max(9, (W * H) / 34000)));
+    const n = Math.round(Math.min(85, Math.max(28, (W * H) / 20000)));
     pts = Array.from({ length: n }, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
+      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
     }));
   };
 
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    const L = 190;
+    const L = 140;
     for (const p of pts) {
       if (!calm) {
         p.x += p.vx; p.y += p.vy;
@@ -217,7 +209,7 @@ if (hero && fxBox) {
         if (p.y < 0 || p.y > H) p.vy *= -1;
         if (mouse) { // dras svagt mot musen
           const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
-          if (d < 220 && d > 1) { p.x += dx / d * 0.12; p.y += dy / d * 0.12; }
+          if (d < 220 && d > 1) { p.x += dx / d * 0.35; p.y += dy / d * 0.35; }
         }
       }
     }
@@ -227,18 +219,18 @@ if (hero && fxBox) {
       for (let j = i + 1; j < pts.length; j++) {
         const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < L) {
-          ctx.strokeStyle = "rgba(150,185,235," + ((1 - d / L) * 0.5).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(255,154,77," + ((1 - d / L) * 0.32).toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       if (mouse) {
         const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
         if (d < 200) {
-          ctx.strokeStyle = "rgba(243,154,114," + ((1 - d / 200) * 0.6).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(255,190,140," + ((1 - d / 200) * 0.6).toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = "rgba(205,220,250,.75)";
+      ctx.fillStyle = "rgba(255,214,180,.75)";
       ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
     }
   };
@@ -264,4 +256,82 @@ if (hero && fxBox) {
     });
     hero.addEventListener("pointerleave", () => { mouse = null; });
   }
+}
+
+/* 9. SKÄRMARNA I HERON visar mina fem demosidor i tur och ordning.
+   Fyra skärmar (webbläsaren, två bakre kort och mobilen) tar var sin plats
+   i en rullande kö, så samma sida syns aldrig på två skärmar samtidigt.
+   Adressen "skrivs" in i webbläsaren. Stängs av vid "minska rörelse". */
+const shot = $(".hero .browser img");
+const bar = $(".hero .browser-bar em");
+const back1 = $(".hero .s1 img");
+const back2 = $(".hero .s2 img");
+const mob = $(".hero .phone img");
+if (shot && bar && back1 && back2 && mob && !calm) {
+  const dir = shot.getAttribute("src").replace(/[^/]*$/, "");
+  // [adress, datorbild, mobilbild, namn, beskrivning]
+  const sites = [
+    ["norrby-bilservice", "norrby-bilservice.jpg", "norrby-mobil.jpg", "Norrby Bilservice", SV ? "startsida med bokning via registreringsnummer" : "home page with booking by licence plate"],
+    ["ryden-bygg", "ryden-bygg.jpg", "ryden-mobil.jpg", "Rydén Bygg", SV ? "grön startsida om renoveringar" : "green home page about renovations"],
+    ["tassbo-hunddagis", "tassbo-hunddagis.jpg", "tassbo-mobil.jpg", "Tassbo Hunddagis", SV ? "sandfärgad startsida med två hundar" : "sand-coloured home page with two dogs"],
+    ["urbancuts", "urban-cuts.jpg", "urban-mobil.jpg", "Urban Cuts", SV ? "mörk startsida för en barberare" : "dark home page for a barber shop"],
+    ["vvskungarna", "vvskungarna.jpg", "vvs-mobil.jpg", "VVS KUNGARNA", SV ? "ljusblå startsida om ventilation och VVS" : "light blue home page about ventilation and plumbing"],
+    ["sodra-ik", "sodra-ik.jpg", "sodra-mobil.jpg", "Södra IK", SV ? "kvällsarena med strålkastare för en fotbollsklubb" : "floodlit match-night stadium for a football club"],
+  ];
+  // Ladda alla bilder i förväg så bytet går mjukt
+  sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
+  const host = "avwdesign.github.io/";
+  const at = (n) => sites[n % sites.length];
+  let k = 0; // webbläsaren visar sites[k], kort 1 k+1, kort 2 k+2, mobilen k+3
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ready = (im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+  // Mjukt byte: en kopia med den nya bilden läggs exakt ovanpå och tonar in.
+  // Först när den nya bilden är helt färdig byts originalet och kopian tas bort,
+  // så skärmen är aldrig tom eller vit.
+  const crossfade = async (img, src, alt) => {
+    const pre = new Image(); pre.src = src;
+    await ready(pre);
+    const g = img.cloneNode();
+    g.className = "ghost"; g.alt = ""; g.src = src;
+    g.style.left = img.offsetLeft + "px"; g.style.top = img.offsetTop + "px";
+    g.style.width = img.offsetWidth + "px"; g.style.height = img.offsetHeight + "px";
+    img.after(g);
+    await ready(g);
+    requestAnimationFrame(() => g.classList.add("in"));
+    await wait(650);
+    img.src = src; if (alt) img.alt = alt;
+    await ready(img);
+    g.remove();
+  };
+  const next = async () => {
+    k = (k + 1) % sites.length;
+    const [path] = at(k);
+    bar.classList.add("typing");
+    let t = bar.textContent;
+    while (t.length > host.length) { t = t.slice(0, -1); bar.textContent = t; await wait(22); }
+    for (const ch of path) { t += ch; bar.textContent = t; await wait(55); }
+    bar.classList.remove("typing");
+    await Promise.all([
+      crossfade(shot, dir + at(k)[1], at(k)[3] + ": " + at(k)[4]),
+      crossfade(back1, dir + at(k + 1)[1]),
+      crossfade(back2, dir + at(k + 2)[1]),
+      crossfade(mob, dir + at(k + 3)[2], at(k + 3)[3] + (SV ? " i en mobil" : " on a phone")),
+    ]);
+  };
+  let busy = false;
+  setInterval(async () => {
+    if (busy || document.hidden) return;
+    busy = true; try { await next(); } finally { busy = false; }
+  }, 9000);
+}
+
+/* 10. BENTO-TJÄNSTER: kanten lyser svagt där musen är (bara med mus, inte vid "minska rörelse") */
+if (fine && !calm) {
+  document.querySelectorAll(".bx").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--x", e.clientX - r.left + "px");
+      b.style.setProperty("--y", e.clientY - r.top + "px");
+    });
+  });
 }

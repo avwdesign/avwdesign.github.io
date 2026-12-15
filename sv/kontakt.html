@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-hero="mork">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt och vanliga frågor | AvW Design</title>
-  <link rel="preload" href="../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
-  <script src="../script.js" defer></script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ändrar du style.css eller script.js: höj siffran efter ?v= så att besökarna får den nya direkt -->
+  <link rel="stylesheet" href="../style.css?v=2026121504">
+  <script src="../script.js?v=2026121504" defer></script>
   <meta name="description" content="Berätta om ditt företag så får du förslag och fast pris. Första samtalet är kostnadsfritt.">
   <meta name="theme-color" content="#0b1024">
   <link rel="canonical" href="https://avwdesign.github.io/sv/kontakt.html">
@@ -26,31 +27,53 @@
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">Hoppa till innehållet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="./" aria-label="AvW Design, startsidan"><img src="../images/logo.svg" width="36" height="36" alt="">AvW Design</a>
     <nav aria-label="Huvudmeny">
-      <button class="tg" type="button" aria-expanded="false" aria-controls="menu">Meny</button>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
       <ul id="menu">
         <li><a href="arbeten.html">Arbeten</a></li>
+        <li><a href="./#tjanster">Tjänster</a></li>
         <li><a href="priser.html">Priser</a></li>
         <li><a href="om.html">Om mig</a></li>
-        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        <li class="only-m"><a href="kontakt.html" class="active" aria-current="page">Kontakt</a></li>
       </ul>
     </nav>
     <a class="lang" href="../contact.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn acc sm nav-cta" href="kontakt.html">Begär offert</a>
   </div>
 </header>
 
 <main id="main">
-<section class="top">
-  <div class="wrap split even">
-    <div><h1>Berätta om <em>ditt företag</em></h1><p class="lead">Skriv kort vad du gör och vad du behöver. Jag svarar med förslag och fast pris.</p>
-    <ul class="plain">
-        <li>Svar oftast inom ett dygn</li>
-        <li>Första samtalet är kostnadsfritt</li>
-        <li>Svenska och engelska, kunder i hela världen</li>
-      </ul></div>
+<section id="kontakt" class="dark">
+  <div class="wrap contact">
+    <div>
+      <h1>Låt oss bygga något <em>som fungerar</em>.</h1>
+      <p class="lead">Berätta kort om ditt företag och vad du behöver. Jag svarar med förslag och fast pris.</p>
+      <ul class="contact-facts">
+        <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Svar oftast inom ett dygn</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Första samtalet är kostnadsfritt</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Svenska och engelska, kunder i hela världen</li>
+      </ul>
+    </div>
     <form class="form" id="contact-form" novalidate>
       <div class="two">
         <div class="f"><label for="name">Namn</label><input id="name" name="name" type="text" autocomplete="name"><span class="err"></span></div>
@@ -76,9 +99,13 @@
     </form>
   </div>
 </section>
-<section class="ruled">
-  <div class="wrap split">
-    <h2>Vanliga frågor</h2>
+<section id="fragor">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <p class="eyebrow">Vanliga frågor</p>
+      <h2>Bra att veta</h2>
+      <p class="lead">Undrar du något annat? <a href="kontakt.html">Hör av dig</a> så svarar jag.</p>
+    </div>
     <div class="faq">
       <details><summary>Hur lång tid tar det?</summary><p>Mellan en och fyra veckor beroende på paket. Det som oftast avgör är hur snabbt texter och bilder kommer på plats.</p></details>
       <details><summary>Vad behöver jag ge dig?</summary><p>Logga, bilder (helst egna, de säljer bäst), dina priser och kontaktuppgifter, och några stödord om ditt företag. Jag hjälper dig med resten.</p></details>
@@ -94,7 +121,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
+    <a class="logo" href="./"><img src="../images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
       <li><a href="arbeten.html">Arbeten</a></li>
       <li><a href="priser.html">Priser</a></li>
@@ -104,6 +131,7 @@
       <li><a href="integritet.html">Integritet</a></li>
       <li><a href="../contact.html" hreflang="en" lang="en">English</a></li>
     </ul>
+    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
   </div>
 </footer>
 </body>

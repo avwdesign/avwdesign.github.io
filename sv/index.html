@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-hero="mork">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AvW Design – hemsidor för småföretag till fast pris</title>
-  <link rel="preload" href="../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
-  <script src="../script.js" defer></script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ändrar du style.css eller script.js: höj siffran efter ?v= så att besökarna får den nya direkt -->
+  <link rel="stylesheet" href="../style.css?v=2026121504">
+  <script src="../script.js?v=2026121504" defer></script>
   <meta name="description" content="Jag bygger snabba, mobilvänliga hemsidor för små företag, med bokning och fast pris. Se arbeten och begär en kostnadsfri offert.">
   <meta name="theme-color" content="#0b1024">
   <link rel="canonical" href="https://avwdesign.github.io/sv/">
@@ -39,69 +40,197 @@
 </head>
 <body class="p-home">
 <a class="skip" href="#main">Hoppa till innehållet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="./" aria-label="AvW Design, startsidan"><img src="../images/logo.svg" width="36" height="36" alt="">AvW Design</a>
     <nav aria-label="Huvudmeny">
-      <button class="tg" type="button" aria-expanded="false" aria-controls="menu">Meny</button>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
       <ul id="menu">
         <li><a href="arbeten.html">Arbeten</a></li>
+        <li><a href="./#tjanster">Tjänster</a></li>
         <li><a href="priser.html">Priser</a></li>
         <li><a href="om.html">Om mig</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
+        <li class="only-m"><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
     <a class="lang" href="../" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn acc sm nav-cta" href="kontakt.html">Begär offert</a>
   </div>
 </header>
 
 <main id="main">
-<!-- HERO (Krug/Miller: vad, för vem och nästa steg direkt). Bilderna byts lugnt av script.js -->
 <section class="hero">
-  <div class="aurora" aria-hidden="true"></div>
+  <!-- Effekter: ljuskägla som följer musen + rutnät som lyser upp (styrs av script.js, avstängt vid "minska rörelse") -->
+  <div class="hero-fx" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
-      <h1>Jag bygger hemsidor åt <em>småföretag</em>.</h1>
-      <p class="sub">Snabba, lätta att använda i mobilen och med bokning om du behöver det. Du får ett fast pris innan vi börjar, och sidan är din när den är klar.</p>
+      <p class="avail">Tar emot nya projekt</p>
+      <h1>Hemsidor som ger ditt företag <em>fler kunder</em>.</h1>
+      <p class="sub">AvW Design bygger snabba, mobilvänliga hemsidor för små företag, med bokning, tydliga priser och allt dina kunder letar efter. Fast pris, och du äger allt.</p>
       <div class="cta">
         <a class="btn acc" href="kontakt.html">Begär kostnadsfri offert</a>
         <a class="btn line" href="arbeten.html">Se mina arbeten</a>
       </div>
-      <p class="facts">Från 3 990 kr. Klart på 1–4 veckor. Svenska och engelska.</p>
+      <ul class="hero-points">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Fast pris</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Klart på 1–4 veckor</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Svenska &amp; engelska</li>
+      </ul>
     </div>
-    <div class="show" id="show">
-      <a class="shot big" href="https://avwdesign.github.io/norrby-bilservice/"><img src="../images/norrby-bilservice.jpg" width="1200" height="750" alt="Norrby Bilservice" fetchpriority="high"></a>
-      <span class="shot mob" aria-hidden="true"><img src="../images/norrby-mobil.jpg" width="390" height="844" alt=""></span>
-      <p class="cap">Visas nu: <b>Norrby Bilservice</b></p>
+    <div class="devices">
+      <!-- Fler demosidor som svävar bakom (bara dekoration) -->
+      <figure class="stack s1" aria-hidden="true"><img src="../images/ryden-bygg.jpg" width="1200" height="750" alt="" decoding="async"></figure>
+      <figure class="stack s2" aria-hidden="true"><img src="../images/tassbo-hunddagis.jpg" width="1200" height="750" alt="" decoding="async"></figure>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>avwdesign.github.io/norrby-bilservice</em></div>
+        <img src="../images/norrby-bilservice.jpg" width="1200" height="750" alt="Startsidan för Norrby Bilservice med bokning via registreringsnummer" fetchpriority="high">
+      </div>
+      <ul class="chips" aria-hidden="true">
+        <li class="chip c1"><svg class="i"><use href="#i-access"/></svg>WCAG 2.2 AA</li>
+        <li class="chip c2"><svg class="i"><use href="#i-bolt"/></svg>Core Web Vitals</li>
+        <li class="chip c3"><svg class="i"><use href="#i-cal"/></svg>Onlinebokning</li>
+      </ul>
+      <div class="phone"><img src="../images/urban-mobil.jpg" width="390" height="844" alt="Urban Cuts i mobilen"></div>
     </div>
   </div>
 </section>
 
-<section>
+<div class="strip" aria-label="Det här ingår alltid">
+  <ul class="wrap">
+    <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Mobil först</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Snabb laddning</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-access"/></svg>Tillgänglig (WCAG 2.2)</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Syns på Google</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Bokning &amp; formulär</li>
+  </ul>
+</div>
+
+<section id="arbeten">
   <div class="wrap">
-    <div class="head"><h2>Några sidor jag har byggt</h2><p class="lead">Konceptprojekt med påhittade företag, men funktionerna är riktiga. Klicka och prova.</p></div>
-    <div class="minis">
-      <a class="mini" href="https://avwdesign.github.io/tassbo-hunddagis/"><span class="shot"><img src="../images/tassbo-hunddagis.jpg" width="1200" height="750" alt="Tassbo Hunddagis: lugn sandfärgad startsida med två tecknade hundar som leker vid en sjö" loading="lazy"></span><b>Tassbo Hunddagis</b><span>Hunddagis</span></a>
-      <a class="mini" href="https://avwdesign.github.io/ryden-bygg/"><span class="shot"><img src="../images/ryden-bygg.jpg" width="1200" height="750" alt="Rydén Bygg: grön hero med rubriken Renovering och tillbyggnad – till fast pris" loading="lazy"></span><b>Rydén Bygg</b><span>Bygg &amp; renovering</span></a>
+    <div class="head"><p class="eyebrow">Utvalda arbeten</p><h2>Så kan din sida se ut</h2><p class="lead">Tre av sex exempel, på dator och mobil. Företagen är påhittade, men sidorna fungerar på riktigt. Klicka och prova.</p></div>
+    <div class="fws">
+      <article class="fw wide">
+        <a class="duo" href="https://avwdesign.github.io/tassbo-hunddagis/" aria-label="Öppna sidan: Tassbo Hunddagis">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>avwdesign.github.io/tassbo-hunddagis</em></div>
+            <img src="../images/tassbo-hunddagis.jpg" width="1200" height="750" alt="Tassbo Hunddagis: lugn sandfärgad startsida med två tecknade hundar som leker vid en sjö" loading="lazy">
+          </div>
+          <div class="phone"><img src="../images/tassbo-mobil.jpg" width="390" height="844" alt="Tassbo Hunddagis i mobilen" loading="lazy"></div>
+        </a>
+        <div>
+          <p class="kind">Hunddagis</p>
+          <h3>Tassbo Hunddagis</h3>
+          <p>Hundägare vill veta att hunden är trygg. Därför visar sidan små grupper, en vanlig dag och tydliga krav, och den gratis provdagen är ett klick bort.</p>
+          <a class="go" href="https://avwdesign.github.io/tassbo-hunddagis/">Öppna sidan</a>
+        </div>
+      </article>
+      <article class="fw">
+        <a class="duo" href="https://avwdesign.github.io/vvskungarna/" aria-label="Öppna sidan: VVS KUNGARNA">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>avwdesign.github.io/vvskungarna</em></div>
+            <img src="../images/vvskungarna.jpg" width="1200" height="750" alt="VVS KUNGARNA: ljusblå startsida om ventilation och VVS med en exempelrapport" loading="lazy">
+          </div>
+          <div class="phone"><img src="../images/vvs-mobil.jpg" width="390" height="844" alt="VVS KUNGARNA i mobilen" loading="lazy"></div>
+        </a>
+        <div>
+          <p class="kind">Ventilation &amp; VVS</p>
+          <h3>VVS KUNGARNA</h3>
+          <p>Mer än en hemsida: kunden bokar besök online och bokningen hamnar direkt i en portal där personalen sköter jobbet hela vägen till fakturan.</p>
+          <a class="go" href="https://avwdesign.github.io/vvskungarna/">Öppna sidan</a>
+        </div>
+      </article>
+      <article class="fw">
+        <a class="duo" href="https://avwdesign.github.io/urbancuts/" aria-label="Öppna sidan: Urban Cuts">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>avwdesign.github.io/urbancuts</em></div>
+            <img src="../images/urban-cuts.jpg" width="1200" height="750" alt="Urban Cuts: mörk och elegant barberarsida med rubriken Sharp cuts. Clean lines." loading="lazy">
+          </div>
+          <div class="phone"><img src="../images/urban-mobil.jpg" width="390" height="844" alt="Urban Cuts i mobilen" loading="lazy"></div>
+        </a>
+        <div>
+          <p class="kind">Barberare</p>
+          <h3>Urban Cuts</h3>
+          <p>En barberarsida där känslan säljer: mörk, elegant design som visar stämningen i salongen och gör det enkelt att boka.</p>
+          <a class="go" href="https://avwdesign.github.io/urbancuts/">Öppna sidan</a>
+        </div>
+      </article>
     </div>
-    <p class="more"><a href="arbeten.html">Se alla sex arbeten</a></p>
+    <p class="center"><a class="btn acc" href="arbeten.html">Visa alla sex arbeten</a></p>
   </div>
 </section>
 
-<section class="ruled">
-  <div class="wrap split">
-    <div><h2>Det här hjälper jag till med</h2><p class="lead">Du slipper samordna designer, utvecklare och SEO-konsult. Jag gör hela jobbet och förklarar det på vanlig svenska.</p><p class="more"><a href="priser.html">Se priser</a></p></div>
-    <div><ul class="rows">
-      <li><h3>Ny hemsida</h3><p>Design och kod från grunden, anpassad efter dina kunder. Mobil först, snabb och lätt att hitta i.</p></li>
-      <li><h3>Bokning &amp; formulär</h3><p>Onlinebokning, offertförfrågan eller priskalkyl, så att besökare blir kunder även när du inte svarar i telefon.</p></li>
-      <li><h3>Synas på Google</h3><p>Rätt titlar, strukturerad data och hjälp med Google-företagsprofilen, så att du hittas lokalt.</p></li>
-      <li><h3>Underhåll</h3><p>Uppdateringar, säkerhetskopior och ändringar varje månad, så att sidan alltid är aktuell och säker.</p></li>
-    </ul><p class="note">Alla sidor byggs för mobilen först, laddar snabbt och byggs mot tillgänglighetskraven i WCAG 2.2 AA.</p></div>
+<section id="tjanster" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tjänster</p>
+      <h2>Allt din hemsida behöver, från en och samma person</h2>
+      <p class="lead">Du slipper koordinera designer, utvecklare och SEO-konsult. Jag tar hela kedjan och förklarar allt på vanlig svenska.</p>
+    </div>
+    <!-- Tjänster som bento-rutor (sektion 19 i style.css) -->
+    <div class="bento">
+      <article class="bx b1"><span class="num">01</span><h3>Ny hemsida</h3><p>Design och kod från grunden, anpassad efter dina kunder. Mobil först, snabb och lätt att hitta i.</p>
+        <div class="viz" aria-hidden="true"><div class="wire"><i></i><i></i><i></i><div class="row"><i></i><i></i><i></i></div><i class="btnx"></i></div>
+          <div class="term">$ deploy <b>dinsida</b> … ✓ live</div></div></article>
+      <article class="bx b2"><span class="num">02</span><h3>Bokning &amp; formulär</h3><p>Onlinebokning, offertförfrågan eller priskalkyl, så att besökare blir kunder även när du inte svarar i telefon.</p>
+        <div class="viz" aria-hidden="true"><div class="cal"><span>08</span><span>09</span><span>10</span><span class="pick">11</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div><div class="toast">Ny bokning · tis 11:00</div></div></article>
+      <article class="bx b3"><span class="num">03</span><h3>Synas på Google</h3><p>Rätt titlar, strukturerad data och hjälp med Google-företagsprofilen, så att du hittas lokalt.</p>
+        <div class="viz" aria-hidden="true"><div class="search">⌕ <span>barberare nära mig</span></div><div class="res"><b>Ditt företag, boka online</b>dinsida.se</div></div></article>
+      <article class="bx b4"><span class="num">04</span><h3>Underhåll</h3><p>Uppdateringar, säkerhetskopior och ändringar varje månad, så att sidan alltid är aktuell och säker.</p>
+        <div class="viz graph" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="gg"><stop offset="0" stop-color="#e4572e"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path d="M0 50 L30 44 L60 48 L90 30 L120 36 L150 22 L180 28 L210 14 L240 20 L270 8 L300 12"/></svg>
+          <div class="kpi"><span>Backup <b>✓ 03:00</b></span><span>Uppdateringar <b>✓</b></span><span>SSL <b>✓</b></span></div></div></article>
+    </div>
   </div>
 </section>
-<section class="end">
+
+<section id="process">
   <div class="wrap">
-    <div><h2>Berätta vad du behöver</h2><p class="lead">Du får förslag och fast pris. Första samtalet är kostnadsfritt.</p></div>
+    <div class="head">
+      <p class="eyebrow">Process</p>
+      <h2>Från första samtal till färdig sida</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Samtal</h3><p>Ett kostnadsfritt videosamtal på 20 minuter. Vi pratar om dina kunder, mål och vad sidan ska göra.</p><span class="when">Dag 1</span></li>
+      <li><h3>Förslag &amp; fast pris</h3><p>Du får en skiss och ett skriftligt pris. Inget börjar förrän du har sagt ja.</p><span class="when">Inom 2 dagar</span></li>
+      <li><h3>Bygge</h3><p>Du följer sidan via en länk medan den växer fram och tycker till längs vägen.</p><span class="when">1–4 veckor</span></li>
+      <li><h3>Lansering</h3><p>Sidan går live, domän och Google kopplas in. Efter 30 dagar går vi igenom hur det går.</p><span class="when">+ uppföljning</span></li>
+    </ol>
+
+    <p class="center"><a class="btn line" href="om.html">Läs mer om hur jag arbetar</a></p>
+  </div>
+</section>
+
+<section id="paket" class="about-sec">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Det här får du</p><h2>Fast pris. Inga timmar som tickar.</h2></div>
+    <ul class="pk">
+      <li><b>Start</b><span>För dig som behöver en snygg och tydlig närvaro på nätet.</span><span class="pt">Klar på ca 1 vecka</span><strong>3 990 kr</strong></li>
+      <li><b>Standard</b><span>För företag som vill få bokningar och förfrågningar via sidan.</span><span class="pt">Klar på ca 2 veckor</span><strong>6 990 kr</strong></li>
+      <li><b>Premium</b><span>För dig som vill ha allt klart och verkligen sticka ut.</span><span class="pt">Klar på ca 3–4 veckor</span><strong>9 990 kr</strong></li>
+    </ul>
+    <p class="note">Du äger koden och domänen, och efter 30 dagar går vi igenom hur det går.</p>
+    <p class="center"><a class="btn acc" href="priser.html">Se priser och vad som ingår</a></p>
+  </div>
+</section>
+<section class="end dark">
+  <div class="wrap">
+    <div><h2>Ska vi bygga <em>din sida</em>?</h2><p class="lead">Du får förslag och fast pris. Första samtalet är kostnadsfritt.</p></div>
     <a class="btn acc" href="kontakt.html">Begär kostnadsfri offert</a>
   </div>
 </section>
@@ -109,7 +238,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
+    <a class="logo" href="./"><img src="../images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
       <li><a href="arbeten.html">Arbeten</a></li>
       <li><a href="priser.html">Priser</a></li>
@@ -119,6 +248,7 @@
       <li><a href="integritet.html">Integritet</a></li>
       <li><a href="../" hreflang="en" lang="en">English</a></li>
     </ul>
+    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
   </div>
 </footer>
 </body>

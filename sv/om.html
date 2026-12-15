@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-hero="mork">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Om mig och hur jag arbetar | AvW Design</title>
-  <link rel="preload" href="../fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
-  <script src="../script.js" defer></script>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Ändrar du style.css eller script.js: höj siffran efter ?v= så att besökarna får den nya direkt -->
+  <link rel="stylesheet" href="../style.css?v=2026121504">
+  <script src="../script.js?v=2026121504" defer></script>
   <meta name="description" content="Du pratar direkt med den som bygger din hemsida. Så går det till, från första samtalet till färdig sida.">
   <meta name="theme-color" content="#0b1024">
   <link rel="canonical" href="https://avwdesign.github.io/sv/om.html">
@@ -26,19 +27,38 @@
 </head>
 <body class="p-about">
 <a class="skip" href="#main">Hoppa till innehållet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="./" aria-label="AvW Design, startsidan"><img src="../images/logo.svg" width="36" height="36" alt="">AvW Design</a>
     <nav aria-label="Huvudmeny">
-      <button class="tg" type="button" aria-expanded="false" aria-controls="menu">Meny</button>
+      <button class="tg" type="button" aria-expanded="false" aria-controls="menu"><span class="tg-bars" aria-hidden="true"></span>Meny</button>
       <ul id="menu">
         <li><a href="arbeten.html">Arbeten</a></li>
+        <li><a href="./#tjanster">Tjänster</a></li>
         <li><a href="priser.html">Priser</a></li>
-        <li><a href="om.html" aria-current="page">Om mig</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="om.html" class="active" aria-current="page">Om mig</a></li>
+        <li class="only-m"><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
     <a class="lang" href="../about.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn acc sm nav-cta" href="kontakt.html">Begär offert</a>
   </div>
 </header>
 
@@ -48,44 +68,54 @@
     <h1>Du pratar <em>direkt</em> med den som bygger</h1>
   </div>
 </section>
-<!-- Lägg gärna in ett riktigt foto av dig här (images/jag.jpg) -->
-<section>
-  <div class="wrap split me">
-    <div class="prose"><p>Hej! Det är jag som är AvW Design. Jag började bygga hemsidor för att jag såg samma sak överallt: små företag med sidor som var långsamma, krångliga i mobilen eller omöjliga att uppdatera, samtidigt som kunderna letade just i mobilen.</p><p>AvW Design är nystartat och växer steg för steg. Det betyder att du får hela min uppmärksamhet, ett fast pris och en sida byggd med de metoder som de bästa i branschen rekommenderar, inte en mall.</p></div>
-    <ul class="plain">
-        <li>Du pratar direkt med mig, ingen mellanhand</li>
-        <li>Jag förklarar allt på vanlig svenska</li>
-        <li>Svenska och engelska, kunder var som helst</li>
+<section id="om" class="about-sec">
+  <div class="wrap about">
+    <figure class="about-photo">
+      <div class="monogram" aria-hidden="true">AvW</div>
+      <figcaption>Grundare, AvW Design</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">Om mig</p>
+      <h2>En webbdesigner du faktiskt <em>kan prata med</em>.</h2>
+      <p class="lead">Hej! Det är jag som är AvW Design. Jag började bygga hemsidor för att jag såg samma sak överallt: små företag med sidor som var långsamma, krångliga i mobilen eller omöjliga att uppdatera, samtidigt som kunderna letade just i mobilen.</p>
+      <p class="about-text">AvW Design är nystartat och växer steg för steg. Det betyder att du får hela min uppmärksamhet, ett fast pris och en sida byggd med de metoder som de bästa i branschen rekommenderar, inte en mall.</p>
+      <ul class="about-facts">
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Du pratar direkt med mig, ingen mellanhand</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Jag förklarar allt på vanlig svenska</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Svenska och engelska, kunder var som helst</li>
       </ul>
+    </div>
   </div>
 </section>
-<section class="ruled">
+<section id="process">
   <div class="wrap">
-    <h2>Från första samtal till färdig sida</h2>
+    <div class="head">
+      <p class="eyebrow">Process</p>
+      <h2>Från första samtal till färdig sida</h2>
+    </div>
     <ol class="steps">
       <li><h3>Samtal</h3><p>Ett kostnadsfritt videosamtal på 20 minuter. Vi pratar om dina kunder, mål och vad sidan ska göra.</p><span class="when">Dag 1</span></li>
       <li><h3>Förslag &amp; fast pris</h3><p>Du får en skiss och ett skriftligt pris. Inget börjar förrän du har sagt ja.</p><span class="when">Inom 2 dagar</span></li>
       <li><h3>Bygge</h3><p>Du följer sidan via en länk medan den växer fram och tycker till längs vägen.</p><span class="when">1–4 veckor</span></li>
       <li><h3>Lansering</h3><p>Sidan går live, domän och Google kopplas in. Efter 30 dagar går vi igenom hur det går.</p><span class="when">+ uppföljning</span></li>
     </ol>
-  </div>
-</section>
-<section class="ruled">
-  <div class="wrap split">
-    <h2>Byggt på forskning, inte gissningar</h2>
-    <ul class="prin">
-        <li><b>Tydligt på fem sekunder</b><span>Besökaren ska direkt förstå vad du erbjuder och hur man bokar (Steve Krug).</span></li>
-        <li><b>Mobil först</b><span>De flesta letar på mobilen, så sidan designas för tummen först (Luke Wroblewski).</span></li>
-        <li><b>Fungerar för alla</b><span>Byggt mot WCAG 2.2 AA, så att även den som använder skärmläsare kan boka.</span></li>
-        <li><b>Snabb</b><span>Mäts mot Googles Core Web Vitals. Snabba sidor rankar och säljer bättre.</span></li>
-        <li><b>Ärligt innehåll</b><span>Inga falska recensioner eller påhittad brådska, bara det som stämmer.</span></li>
-        <li><b>Du äger allt</b><span>Koden och domänen är dina. Ingen inlåsning i en dyr plattform.</span></li>
+
+    <div class="principles">
+      <h3>Byggt på forskning, inte gissningar</h3>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><b>Tydligt på fem sekunder</b><span>Besökaren ska direkt förstå vad du erbjuder och hur man bokar (Steve Krug).</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><b>Mobil först</b><span>De flesta letar på mobilen, så sidan designas för tummen först (Luke Wroblewski).</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-access"/></svg><b>Fungerar för alla</b><span>Byggt mot WCAG 2.2 AA, så att även den som använder skärmläsare kan boka.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><b>Snabb</b><span>Mäts mot Googles Core Web Vitals. Snabba sidor rankar och säljer bättre.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><b>Ärligt innehåll</b><span>Inga falska recensioner eller påhittad brådska, bara det som stämmer.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><b>Du äger allt</b><span>Koden och domänen är dina. Ingen inlåsning i en dyr plattform.</span></li>
       </ul>
+    </div>
   </div>
 </section>
-<section class="end">
+<section class="end dark">
   <div class="wrap">
-    <div><h2>Berätta vad du behöver</h2><p class="lead">Du får förslag och fast pris. Första samtalet är kostnadsfritt.</p></div>
+    <div><h2>Ska vi bygga <em>din sida</em>?</h2><p class="lead">Du får förslag och fast pris. Första samtalet är kostnadsfritt.</p></div>
     <a class="btn acc" href="kontakt.html">Begär kostnadsfri offert</a>
   </div>
 </section>
@@ -93,7 +123,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
+    <a class="logo" href="./"><img src="../images/logo.svg" width="32" height="32" alt="">AvW Design</a>
     <ul>
       <li><a href="arbeten.html">Arbeten</a></li>
       <li><a href="priser.html">Priser</a></li>
@@ -103,6 +133,7 @@
       <li><a href="integritet.html">Integritet</a></li>
       <li><a href="../about.html" hreflang="en" lang="en">English</a></li>
     </ul>
+    <p>© <span class="y">2026</span> AvW Design. Under uppstart, ännu inte ett registrerat företag.</p>
   </div>
 </footer>
 </body>
