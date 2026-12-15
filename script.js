@@ -1,7 +1,7 @@
 // =========================================================
 // AVW DESIGN – FUNKTIONER (samma fil för engelska och svenska)
 // 1. Mobilmeny  2. Sidhuvud vid scroll  3. Gamla länkar  4. Förvalt paket
-// 5. Kontaktformulär (Web3Forms)  6. Årtal  7. Bildbyte i heron
+// 5. Kontaktformulär (Web3Forms)  6. Årtal  7. Bildbyte i heron  8. Nätet i heron
 // =========================================================
 
 const $ = (s) => document.querySelector(s);
@@ -178,4 +178,90 @@ if (show && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     } catch { return; }
     k = n; big.href = "https://avwdesign.github.io/" + path + "/"; cap.textContent = name;
   }, 10000);
+}
+
+const hero = $(".hero");
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 8. PARTIKELNÄT i heron: prickar som rör sig och binds ihop med linjer,
+   och dras mot muspekaren. Pausas när heron inte syns eller fliken är dold.
+   Vid "minska rörelse" ritas en stilla bild. */
+const fxBox = $(".aurora");
+if (hero && fxBox) {
+  const cv = document.createElement("canvas");
+  cv.className = "hero-net";
+  fxBox.after(cv);
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, pts = [], mouse = null, onScreen = true, running = false;
+
+  const build = () => {
+    const r = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(85, Math.max(28, (W * H) / 15000)));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.26, vy: (Math.random() - 0.5) * 0.26,
+    }));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const L = 140;
+    for (const p of pts) {
+      if (!calm) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        if (mouse) { // dras svagt mot musen
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < 220 && d > 1) { p.x += dx / d * 0.25; p.y += dy / d * 0.25; }
+        }
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) {
+          ctx.strokeStyle = "rgba(150,185,235," + ((1 - d / L) * 0.5).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (d < 200) {
+          ctx.strokeStyle = "rgba(243,154,114," + ((1 - d / 200) * 0.6).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(205,220,250,.75)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+
+  const loop = () => {
+    if (!onScreen || document.hidden || calm) { running = false; return; }
+    draw();
+    requestAnimationFrame(loop);
+  };
+  const start = () => { if (!running && !calm) { running = true; requestAnimationFrame(loop); } };
+
+  build(); draw(); start();
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 200); });
+  document.addEventListener("visibilitychange", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; start(); }).observe(hero);
+  }
+  if (fine) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    hero.addEventListener("pointerleave", () => { mouse = null; });
+  }
 }
