@@ -639,7 +639,7 @@ header.site { background: transparent; border-bottom-color: transparent; backdro
 header.site.scrolled, header.site:has(#menu.open) { background: var(--night); border-bottom-color: var(--night-line); }
 body[class^="p-"] main { margin-top: calc(-1 * var(--header-h) - 1px); }
 body[class^="p-"] main > section:first-child { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)); }
-@media (min-width: 900px) { .only-m { display: none; } #menu a { color: #c6cad6; } }
+@media (min-width: 900px) { #menu a { color: #c6cad6; } }
 
 /* Undersidornas topp: samma .hero som startsidan, men lägre */
 .hero.top { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
@@ -715,3 +715,4 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 /* Arbetssidan: alla syns direkt i två kolumner */
 .works { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; overflow: visible; gap: 3.5rem 2.5rem; padding: 0; }
 @media (min-width: 700px) { .works { grid-auto-columns: auto; grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) and (max-width: 1060px) { .nav { gap: 1rem; } #menu { gap: 1.15rem; } }
