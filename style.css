@@ -731,3 +731,42 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 .mail { margin-top: 2rem; padding: 1.2rem 1.4rem; max-width: 26rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--r); background: #111833; }
 .mail p { color: #b4b9c9; font-size: .95rem; margin: .15rem 0 .6rem; }
 .mail a { color: var(--accent-2); font-weight: 600; text-underline-offset: .25em; overflow-wrap: anywhere; }
+
+/* =========================================================
+   23. TJÄNSTER: full lista på tjänstesidan, kort version på startsidan
+   ========================================================= */
+.jump { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.8rem; }
+.jump a { padding: .35rem 0; font-weight: 600; text-underline-offset: .3em; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.jump a:hover { color: var(--accent-2); }
+.cat { display: grid; gap: 1.25rem 3rem; padding: 2.25rem 0; border-top: 1px solid #cfd1d8; }
+.cat:last-child { border-bottom: 1px solid #cfd1d8; }
+.cat-h h3 { font-size: 1.6rem; }
+.cat-h strong { display: block; margin: .3rem 0; color: var(--accent-text); font-size: 1.1rem; }
+.cat-h p, .cat li span { color: var(--muted); }
+.cat ul { display: grid; gap: 1.2rem 2.5rem; }
+.cat li b { display: block; }
+.cat li span { font-size: .97rem; }
+.sv h3 { margin: 1.4rem 0 .3rem; }
+.sv .work-list { margin: 1.2rem 0 0; }
+.sv .how { max-width: 38rem; color: var(--muted); }
+.sv.dark .how { color: #b4b9c9; }
+.sv .cost { margin-top: 1rem; }
+.ex .browser { display: block; }
+.ex p { margin-top: .9rem; color: var(--muted); }
+.dark .ex p { color: #b4b9c9; }
+.ex p a { font-weight: 600; color: var(--accent-text); }
+.dark .ex p a { color: var(--accent-2); }
+.who-g { display: grid; gap: 2rem 4rem; margin-top: 2rem; }
+.who-g li { padding: .85rem 0; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.who-g h3 { color: var(--accent-2); margin-bottom: .4rem; }
+.tri { display: grid; gap: 1.5rem 2.5rem; margin-top: 2.25rem; }
+.tri > div { border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 1rem; }
+.tri h3 { color: #fff; margin-bottom: .3rem; }
+.tri p { color: #b4b9c9; }
+/* Lägre rutor på startsidan */
+.p-home .bx { padding: 1.3rem; }
+.p-home .bx .viz { margin-top: 1rem; padding: .8rem; }
+.p-home .b1 .wire .row i { height: 52px; }
+.p-home .b1 .wire i:nth-child(2) { height: 28px; }
+@media (min-width: 640px) { .cat ul { grid-template-columns: 1fr 1fr; } .who-g { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .cat { grid-template-columns: 15rem 1fr; } .tri { grid-template-columns: repeat(3, 1fr); } .p-serv .top h1 { max-width: 19ch; } }
