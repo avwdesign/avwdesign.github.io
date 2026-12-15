@@ -2,28 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://avwdesign.github.io/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/"/>
   </url>
   <url>
     <loc>https://avwdesign.github.io/sv/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/"/>
   </url>
   <url>
+    <loc>https://avwdesign.github.io/work.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/work.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/arbeten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/work.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/sv/arbeten.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/work.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/arbeten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/work.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/pricing.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/priser.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/sv/priser.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/priser.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/about.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/om.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/about.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/sv/om.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/om.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/about.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/contact.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/contact.html"/>
+  </url>
+  <url>
+    <loc>https://avwdesign.github.io/sv/kontakt.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/contact.html"/>
+  </url>
+  <url>
     <loc>https://avwdesign.github.io/privacy.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/integritet.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/privacy.html"/>
   </url>
   <url>
     <loc>https://avwdesign.github.io/sv/integritet.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://avwdesign.github.io/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="sv" href="https://avwdesign.github.io/sv/integritet.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://avwdesign.github.io/privacy.html"/>
