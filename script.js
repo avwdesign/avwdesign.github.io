@@ -33,7 +33,7 @@ const T = SV ? {
 
 /* 1. MOBILMENY */
 const header = $("header.site"), tg = $(".tg"), menu = $("#menu");
-function setMenu(open) { menu.classList.toggle("open", open); tg.setAttribute("aria-expanded", open); }
+function setMenu(open) { menu.classList.toggle("open", open); tg.setAttribute("aria-expanded", open); tone(); }
 tg.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 $$("#menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); tg.focus(); } });
@@ -42,15 +42,25 @@ window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (
 
 /* 2. SIDHUVUD VID SCROLL */
 // Menyn göms när man scrollar nedåt och kommer tillbaka direkt när man scrollar uppåt
+// Menyraden följer bakgrunden: ljus över vita avsnitt, mörk över mörkblå
+const parts = $$("main > *, .foot");
+function tone() {
+  const y = header.offsetHeight / 2;
+  const under = parts.find((p) => { const b = p.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
+  header.classList.toggle("on-top", !!under && under.matches(".top:not(:has(form))"));
+  header.classList.toggle("on-light", !!under && !under.matches(".hero, .dark, .strip, .foot") && !menu.classList.contains("open"));
+}
 let lastY = window.scrollY;
 const onScroll = () => {
   const y = window.scrollY;
   header.classList.toggle("scrolled", y > 8);
+  tone();
   if (y > 200 && y > lastY + 4 && !menu.classList.contains("open") && !header.contains(document.activeElement)) header.classList.add("hide");
   else if (y < lastY - 4 || y < 200) header.classList.remove("hide");
   lastY = y;
 };
 window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", tone);
 onScroll();
 
 /* 3. GAMLA LÄNKAR (#priser, #contact ...) från när allt låg på en sida */
