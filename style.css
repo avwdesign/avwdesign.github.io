@@ -716,3 +716,8 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 .works { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; overflow: visible; gap: 3.5rem 2.5rem; padding: 0; }
 @media (min-width: 700px) { .works { grid-auto-columns: auto; grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) and (max-width: 1060px) { .nav { gap: 1rem; } #menu { gap: 1.15rem; } }
+
+/* Kontaktsidan: ruta för e-post (dold med hidden tills adressen finns) */
+.mail { margin-top: 2rem; padding: 1.2rem 1.4rem; max-width: 26rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--r); background: #111833; }
+.mail p { color: #b4b9c9; font-size: .95rem; margin: .15rem 0 .6rem; }
+.mail a { color: var(--accent-2); font-weight: 600; text-underline-offset: .25em; overflow-wrap: anywhere; }
