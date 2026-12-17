@@ -272,7 +272,7 @@ if (hero && fxBox) {
 }
 
 /* 9. SKÄRMARNA I HERON visar mina fem demosidor i tur och ordning.
-   Fyra skärmar (webbläsaren, två bakre kort och mobilen) tar var sin plats
+   Webbläsaren och mobilen (de bakre korten togs bort 2026-12-17) tar var sin plats
    i en rullande kö, så samma sida syns aldrig på två skärmar samtidigt.
    Adressen "skrivs" in i webbläsaren. Stängs av vid "minska rörelse". */
 const shot = $(".devices .browser img");
@@ -280,7 +280,7 @@ const bar = $(".hero .browser-bar em");
 const back1 = $(".hero .s1 img");
 const back2 = $(".hero .s2 img");
 const mob = $(".hero .phone img");
-if (shot && bar && back1 && back2 && mob && !calm) {
+if (shot && bar && mob && !calm) {
   const dir = shot.getAttribute("src").replace(/[^/]*$/, "");
   // [adress, datorbild, mobilbild, namn, beskrivning]
   const sites = [
@@ -326,8 +326,8 @@ if (shot && bar && back1 && back2 && mob && !calm) {
     bar.classList.remove("typing");
     await Promise.all([
       crossfade(shot, dir + at(k)[1], at(k)[3] + ": " + at(k)[4]),
-      crossfade(back1, dir + at(k + 1)[1]),
-      crossfade(back2, dir + at(k + 2)[1]),
+      back1 && crossfade(back1, dir + at(k + 1)[1]),
+      back2 && crossfade(back2, dir + at(k + 2)[1]),
       crossfade(mob, dir + at(k + 3)[2], at(k + 3)[3] + (SV ? " i en mobil" : " on a phone")),
     ]);
   };
@@ -335,7 +335,7 @@ if (shot && bar && back1 && back2 && mob && !calm) {
   setInterval(async () => {
     if (busy || document.hidden) return;
     busy = true; try { await next(); } finally { busy = false; }
-  }, 9000);
+  }, 12000); // lugnt tempo: minst 10 s mellan byten
 }
 
 /* 10. BENTO-TJÄNSTER: kanten lyser svagt där musen är (bara med mus, inte vid "minska rörelse") */

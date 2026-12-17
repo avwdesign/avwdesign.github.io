@@ -777,3 +777,9 @@ h1 em, h2 em { padding-right: .06em; } /* annars klipps sista bokstaven */
 .inc .more { margin-top: .8rem; }
 .inc .more a, .cat-h p a { font-weight: 600; color: var(--accent-text); }
 @media (min-width: 900px) { .pk li { grid-template-columns: 9rem 1fr 15rem 11rem; } }
+
+/* 20. TYDLIGARE STARTSIDA (2026-12-17): kort "Så går det till" i stället för fyra steg,
+   och remsan under heron i vanlig text (inga versaler). */
+.how-short { max-width: 40rem; font-size: clamp(1.05rem, 1.5vw, 1.18rem); line-height: 1.7; color: var(--muted); }
+.p-home #process .head { margin-bottom: 1.25rem; }
+.strip ul { text-transform: none; letter-spacing: .01em; font-family: inherit; font-size: .95rem; }
