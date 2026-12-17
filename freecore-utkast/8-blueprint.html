@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FreeCORE – proposal 8, refined blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .fc {
+      --bg:#10243a; --bg2:#142e49; --grid:rgba(155,190,220,.075); --line:#4a7294;
+      --fg1:#edf4f8; --fg2:#b1c5d7; --fg3:#91aac1; --accent:#ef9664;
+      --rail:#edf4f8; --ghost:#789aba; --branch:#ef9664; --button:#edf4f8; --button-fg:#10243a;
+      min-height:100vh; color:var(--fg1);
+      background-color:var(--bg);
+      background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+      background-size:32px 32px;
+      font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+      transition:background-color .24s,color .24s;
+    }
+    .fc[data-effective="light"] {
+      --bg:#eef3f7; --bg2:#dde8f1; --grid:rgba(33,76,118,.065); --line:#9ab1c5;
+      --fg1:#10253a; --fg2:#405a71; --fg3:#587189; --accent:#9c4a24;
+      --rail:#10253a; --ghost:#8198aa; --branch:#9c4a24; --button:#10253a; --button-fg:#eef3f7;
+    }
+    .shell { max-width:1280px; margin:0 auto; padding-inline:clamp(20px,4vw,48px); }
+    .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+    a { color:inherit; text-decoration-thickness:1px; text-underline-offset:4px; }
+    a:hover { color:var(--accent); }
+    .topbar { min-height:82px; display:flex; align-items:center; gap:20px; }
+    .brand { display:flex; align-items:center; gap:9px; font-size:20px; text-decoration:none; }
+    nav { margin-left:auto; display:flex; align-items:center; gap:clamp(12px,1.8vw,24px); }
+    nav a { color:var(--fg2); font-size:14px; text-decoration:none; white-space:nowrap; }
+    nav a:hover { color:var(--fg1); }
+    .theme { display:flex; border:1px solid var(--line); background:var(--bg); }
+    .theme button { height:34px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--fg3); padding:0 9px; font:500 11px "IBM Plex Mono",monospace; cursor:pointer; }
+    .theme button:last-child { border-right:0; }
+    .theme button[aria-pressed="true"] { background:var(--fg1); color:var(--bg); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr); gap:44px; align-items:stretch; padding:clamp(40px,6vw,68px) 0; }
+    .hero-copy { display:flex; flex-direction:column; justify-content:center; min-width:0; }
+    .current { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:0 0 24px; color:var(--fg2); font-size:14px; }
+    .live { width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse-dot 3.2s ease-out infinite; }
+    h1 { margin:0; font-size:clamp(60px,7vw,92px); line-height:.92; letter-spacing:-.045em; font-weight:300; }
+    h1 b { font-weight:600; }
+    .slogan { margin:18px 0 0; color:var(--fg2); font-size:clamp(24px,2.8vw,31px); line-height:1.18; }
+    .slogan b { color:var(--accent); }
+    .intro { max-width:31em; margin:24px 0 0; color:var(--fg2); font-size:18px; }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button { height:48px; display:inline-flex; align-items:center; gap:9px; border:1px solid var(--line); padding:0 20px; text-decoration:none; font-weight:500; background:var(--bg); }
+    .button.primary { background:var(--button); color:var(--button-fg); border-color:var(--button); }
+    .button:hover { border-color:var(--accent); }
+    .frame { position:relative; min-height:400px; border:1px solid var(--line); background:color-mix(in srgb,var(--bg) 78%,transparent); display:grid; place-items:center; overflow:hidden; }
+    .frame .mark-wrap { width:min(420px,84%); display:flex; flex-direction:column; align-items:center; }
+    .frame-wordmark { margin-top:18px; font-size:clamp(30px,4vw,42px); line-height:1; font-weight:300; letter-spacing:-.045em; }
+    .frame-wordmark b { font-weight:600; }
+    .frame .mark-wrap::after { content:""; position:absolute; inset:-34px -28px; border:1px dashed var(--line); pointer-events:none; }
+    .frame::before,.frame::after { content:""; position:absolute; width:10px;height:10px; border:1px solid var(--fg2); background:var(--bg); }
+    .frame::before { top:-6px;left:-6px; }.frame::after { bottom:-6px;right:-6px; }
+    .mark-wrap { position:relative;width:min(330px,78%); text-align:center; }
+    .mark { width:100%; height:auto; display:block; }
+    .dimension-x { height:1px; margin-top:18px; border-top:1px solid var(--fg3); position:relative; }
+    .dimension-x::before,.dimension-x::after { content:"";position:absolute;top:-5px;width:1px;height:10px;background:var(--fg3); }
+    .dimension-x::before { left:0; }.dimension-x::after { right:0; }
+    .dimension-x span { position:absolute; left:50%; top:-10px; transform:translateX(-50%); padding:0 8px; background:var(--bg); color:var(--fg3); font-size:11px; }
+    .ring { opacity:0; transform-box:fill-box; transform-origin:50% 50%; animation:ring 3.2s ease-out infinite; }
+    .logo-pulse { transform-box:fill-box; transform-origin:50% 50%; animation:logo-pulse 3.2s ease-out infinite; }
+    .modules { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    .module { position:relative; border:1px solid var(--line); background:var(--bg); }
+    .module::before,.module::after { content:"";position:absolute;width:8px;height:8px;border:1px solid var(--fg2);background:var(--bg); }
+    .module::before { top:-5px;left:-5px; }.module::after { right:-5px;bottom:-5px; }
+    .module h2 { margin:0; padding:12px 16px; border-bottom:1px solid var(--line); color:var(--fg2); font:500 12px "IBM Plex Mono",monospace; }
+    .module-body { padding:18px 16px 20px; }
+    .command { width:100%; min-height:74px; display:flex; flex-direction:column; justify-content:center; gap:8px; border:1px dashed var(--line); background:var(--bg2); color:var(--fg1); padding:12px 14px; text-align:left; cursor:pointer; }
+    .command code { overflow-wrap:anywhere; font-size:13px; }.command:hover { border-style:solid;border-color:var(--accent); }
+    .copy { color:var(--accent); font-size:12px; }
+    .timeline { list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr); }
+    .timeline li { position:relative;padding-top:24px; }.timeline li::before { content:"";position:absolute;top:7px;left:11px;right:0;height:1px;background:var(--fg2); }.timeline li:last-child::before{display:none;}
+    .timeline .dot { position:absolute;top:2px;left:0;width:11px;height:11px;border-radius:50%;background:var(--fg1); }.timeline .current .dot{background:var(--accent);}.timeline .next .dot{background:var(--bg);border:2px solid var(--fg3);}
+    .kv { display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0; }.kv dt{color:var(--fg3);font-size:12px;}.kv dd{margin:0;}
+    footer { margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,var(--fg1) 12%); }
+    .footer-top { min-height:100px;display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid var(--line); }
+    .footer-brand { display:flex;align-items:center;gap:14px; }
+    .footer-nav { display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--fg2);font-size:13px; }
+    .legal { display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:22px 0 28px;color:var(--fg2);font-size:13px; }
+    .legal div { max-width:46em; }.legal p{margin:0;}.legal div p+p{margin-top:8px;}
+    @keyframes ring{0%{opacity:.6;transform:scale(.8)}100%{opacity:0;transform:scale(2.8)}}
+    @keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
+    @keyframes logo-pulse { 0%,100% { opacity:1; } 28% { opacity:.38; } 42% { opacity:1; } }
+    @media(max-width:980px){nav{order:3;width:100%;overflow-x:auto}.topbar{flex-wrap:wrap;padding-block:14px}.theme{margin-left:auto}.hero{grid-template-columns:1fr}.frame{min-height:280px}.modules{grid-template-columns:1fr}.footer-top,.legal{flex-direction:column;align-items:flex-start}.footer-top{padding:26px 0}.legal{padding:22px 0}}
+    @media(max-width:640px){h1{font-size:58px}.theme button{padding-inline:7px}.dimension-x{display:none}}
+    @media(prefers-reduced-motion:reduce){.fc *{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="fc" id="freecore" data-effective="dark">
+    <header><div class="shell topbar">
+      <a class="brand" href="https://freecore.org/" aria-label="FreeCORE home"><svg viewBox="8 26 100 62" width="32" height="20" aria-hidden="true"><line x1="8" y1="36" x2="56" y2="36" stroke="var(--rail)" stroke-width="6"/><circle cx="16" cy="36" r="6.5" fill="var(--rail)"/><circle cx="56" cy="36" r="6.5" fill="var(--rail)"/><line x1="64" y1="36" x2="90" y2="36" stroke="var(--ghost)" stroke-width="6" stroke-dasharray="4 7"/><circle cx="98" cy="36" r="6" fill="none" stroke="var(--ghost)" stroke-width="3.5"/><path d="M56 36v40h30" fill="none" stroke="var(--branch)" stroke-width="6"/><circle class="ring" cx="94" cy="76" r="8.5" fill="none" stroke="var(--branch)" stroke-width="1"/><circle class="logo-pulse" cx="94" cy="76" r="8.5" fill="var(--branch)"/></svg><span>Free<b>CORE</b></span></a>
+      <nav class="mono" aria-label="Main"><a href="https://freecore.org/install">Install</a><a href="https://freecore.org/changelog">Releases</a><a href="https://freecore.org/demo">Demo</a><a href="https://freecore.org/project">Project</a><a href="https://docs.freecore.org/">Docs</a><a href="https://community.freecore.org/">Community</a></nav>
+      <div class="theme" role="group" aria-label="Color theme"><button type="button" data-mode="auto" aria-pressed="true">SYS</button><button type="button" data-mode="light" aria-pressed="false">LIGHT</button><button type="button" data-mode="dark" aria-pressed="false">DARK</button></div>
+    </div></header>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="current"><span class="live" aria-hidden="true"></span><b style="color:var(--fg1)">Current</b><a class="mono" href="https://freecore.org/changelog#h-15-2">15.2-RELEASE · 13 December 2026 →</a></p>
+          <h1>Free<b>CORE</b></h1>
+          <p class="slogan">TrueNAS® CORE — <b>continued.</b></p>
+          <p class="intro">An independently maintained operating system for NAS appliances, on FreeBSD® 15 with OpenZFS.</p>
+          <div class="actions"><a class="button primary" href="https://freecore.org/install#steps">Upgrade in place <span aria-hidden="true">→</span></a><a class="button" href="https://freecore.org/install#fresh">Fresh install <span aria-hidden="true">→</span></a><a href="https://freecore.org/demo">Demo →</a></div>
+        </div>
+        <div class="frame"><div class="mark-wrap"><svg class="mark" viewBox="8 26 100 62" aria-hidden="true"><line x1="8" y1="36" x2="56" y2="36" stroke="var(--rail)" stroke-width="6"/><circle cx="16" cy="36" r="6.5" fill="var(--rail)"/><circle cx="56" cy="36" r="6.5" fill="var(--rail)"/><line x1="64" y1="36" x2="90" y2="36" stroke="var(--ghost)" stroke-width="6" stroke-dasharray="4 7"/><circle cx="98" cy="36" r="6" fill="none" stroke="var(--ghost)" stroke-width="3.5"/><path d="M56 36v40h30" fill="none" stroke="var(--branch)" stroke-width="6"/><circle class="ring" cx="94" cy="76" r="8.5" fill="none" stroke="var(--branch)" stroke-width="1"/><circle class="logo-pulse" cx="94" cy="76" r="8.5" fill="var(--branch)"/></svg><div class="frame-wordmark">Free<b>CORE</b></div><div class="dimension-x mono"><span>FREECORE / CONTINUED</span></div></div></div>
+      </section>
+      <section class="modules">
+        <section class="module"><h2>Upgrade in place</h2><div class="module-body"><button class="command mono" type="button" data-copy><code>fetch https://freecore.org/freecore-enroll.sh &amp;&amp; sh freecore-enroll.sh</code><span class="copy" data-copy-label>copy</span></button><p class="mono" style="margin:14px 0 0;font-size:12px;color:var(--fg2)"><span data-copies>1,722</span> copies</p><p style="margin:12px 0 0;color:var(--fg2)">Reversible with <code class="mono" style="color:var(--fg1)">--revert</code>.</p></div></section>
+        <section class="module"><h2>Releases</h2><div class="module-body"><ol class="timeline"><li><span class="dot"></span><span class="mono">13.3</span><br><span class="mono" style="font-size:11px;color:var(--fg3)">base</span></li><li><span class="dot"></span><span class="mono">15.0</span><br><span class="mono" style="font-size:11px;color:var(--fg3)">maintained</span></li><li class="current"><span class="dot live"></span><span class="mono">15.2</span><br><span class="mono" style="font-size:11px;color:var(--accent)">current</span></li><li class="next"><span class="dot"></span><span class="mono" style="color:var(--fg2)">15.3</span><br><span class="mono" style="font-size:11px;color:var(--fg3)">next</span></li></ol><dl style="margin:0;font-size:15px"><div class="kv"><dt class="mono">current</dt><dd><a href="https://freecore.org/changelog#h-15-2">15.2-RELEASE</a> · 13 December 2026</dd></div><div class="kv"><dt class="mono">maintained</dt><dd><a href="https://freecore.org/changelog#h-15-0-u2-10">15.0-U2.10</a> · 13 December 2026</dd></div><div class="kv"><dt class="mono">tests</dt><dd><a href="https://freecore.org/changelog#proof">Proof</a></dd></div><div class="kv"><dt class="mono">rss</dt><dd><a href="https://freecore.org/changelog.xml">changelog.xml</a></dd></div></dl></div></section>
+        <section class="module"><h2>Channels</h2><dl style="margin:0;padding:18px 16px;font-size:15px"><div class="kv"><dt class="mono">code</dt><dd><a href="https://codeberg.org/freecore">codeberg.org/freecore</a></dd></div><div class="kv"><dt class="mono">mirror</dt><dd><a href="https://github.com/freecore-project">github.com/freecore-project</a></dd></div><div class="kv"><dt class="mono">issues</dt><dd><a href="https://codeberg.org/freecore/freecore/issues">report a reproducible bug</a></dd></div><div class="kv"><dt class="mono">forum</dt><dd><a href="https://community.freecore.org/">community.freecore.org</a></dd></div><div class="kv"><dt class="mono">chat</dt><dd><a href="https://web.libera.chat/#freecore">#freecore</a> <span style="color:var(--fg3)">on Libera.Chat</span></dd></div><div class="kv"><dt class="mono">contact</dt><dd><a href="mailto:hello@freecore.org">hello@freecore.org</a></dd></div><div class="kv"><dt class="mono">security</dt><dd><a href="mailto:security@freecore.org">security@freecore.org</a></dd></div></dl></section>
+      </section>
+    </main>
+    <footer><div class="shell">
+      <div class="footer-top"><div class="footer-brand"><a class="brand" href="https://freecore.org/" style="font-size:19px"><svg viewBox="8 26 100 62" width="30" height="19" aria-hidden="true"><line x1="8" y1="36" x2="56" y2="36" stroke="var(--rail)" stroke-width="6"/><circle cx="16" cy="36" r="6.5" fill="var(--rail)"/><circle cx="56" cy="36" r="6.5" fill="var(--rail)"/><line x1="64" y1="36" x2="90" y2="36" stroke="var(--ghost)" stroke-width="6" stroke-dasharray="4 7"/><circle cx="98" cy="36" r="6" fill="none" stroke="var(--ghost)" stroke-width="3.5"/><path d="M56 36v40h30" fill="none" stroke="var(--branch)" stroke-width="6"/><circle class="ring" cx="94" cy="76" r="8.5" fill="none" stroke="var(--branch)" stroke-width="1"/><circle class="logo-pulse" cx="94" cy="76" r="8.5" fill="var(--branch)"/></svg><span>Free<b>CORE</b></span></a><span class="mono" style="font-size:12px;color:var(--fg2)">FreeBSD® 15 · OpenZFS</span></div><nav class="footer-nav mono" aria-label="Footer"><a href="https://freecore.org/demo">Demo</a><a href="https://status.freecore.org/">Status</a><a href="https://codeberg.org/freecore/freecore/src/branch/main/CONTRIBUTING.md">Contributing</a><a href="https://codeberg.org/freecore/freecore/src/branch/main/SECURITY.md">Security</a><a href="https://codeberg.org/freecore/freecore/src/branch/main/TRADEMARKS.md">Trademarks</a><a href="https://freecore.org/changelog.xml">RSS</a></nav></div>
+      <div class="legal"><div><p>FreeCORE is an independent fork of TrueNAS® CORE 13.3, rebased on FreeBSD 15 after upstream development of CORE ended.</p><p>FreeCORE is an independent project, not affiliated with, sponsored by, or endorsed by iXsystems, Inc. or The FreeBSD Foundation. TrueNAS® is a registered trademark of iXsystems, Inc. FreeBSD® is a registered trademark of The FreeBSD Foundation.</p></div><p>© 2026 The FreeCORE Project Team. <a href="https://freecore.org/project">Project</a></p></div>
+    </div></footer>
+  </div>
+  <script>
+    (() => {
+      const root=document.getElementById('freecore');
+      const media=window.matchMedia('(prefers-color-scheme: dark)');
+      const saved=localStorage.getItem('freecore-blueprint-theme')||'auto';
+      const buttons=document.querySelectorAll('[data-mode]');
+      function apply(mode){
+        const effective=mode==='auto'?(media.matches?'dark':'light'):mode;
+        root.dataset.effective=effective;root.style.colorScheme=effective;
+        buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+      }
+      buttons.forEach(button=>button.addEventListener('click',()=>{const mode=button.dataset.mode;localStorage.setItem('freecore-blueprint-theme',mode);apply(mode)}));
+      media.addEventListener?.('change',()=>{if((localStorage.getItem('freecore-blueprint-theme')||'auto')==='auto')apply('auto')});
+      apply(saved);
+      let copies=1722,timeout;
+      document.querySelector('[data-copy]').addEventListener('click',async event=>{
+        await navigator.clipboard?.writeText('fetch https://freecore.org/freecore-enroll.sh && sh freecore-enroll.sh').catch(()=>{});
+        copies+=1;document.querySelector('[data-copies]').textContent=copies.toLocaleString('en-US');
+        const label=event.currentTarget.querySelector('[data-copy-label]');label.textContent='copied';clearTimeout(timeout);timeout=setTimeout(()=>label.textContent='copy',1800);
+      });
+    })();
+  </script>
+</body>
+</html>
