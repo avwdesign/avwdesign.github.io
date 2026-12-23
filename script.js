@@ -291,6 +291,7 @@ if (shot && bar && mob && !calm) {
     ["vvskungarna", "vvskungarna.jpg", "vvs-mobil.jpg", "VVS KUNGARNA", SV ? "ljusblå startsida om ventilation och VVS" : "light blue home page about ventilation and plumbing"],
     ["sodra-ik", "sodra-ik.jpg", "sodra-mobil.jpg", "Södra IK", SV ? "kvällsarena med strålkastare för en fotbollsklubb" : "floodlit match-night stadium for a football club"],
     ["penselverket-maleri", "penselverket.jpg", "penselverket-mobil.jpg", "Penselverket Måleri", SV ? "helbild och penseldrag för en målerifirma" : "full-width photo and brushstroke for a painting company"],
+    ["tidvatten-restaurang", "tidvatten.jpg", "tidvatten-mobil.jpg", "Tidvatten", SV ? "mörk restaurangsida med loggan i mitten" : "dark restaurant site with a centred logo"],
   ];
   // Ladda alla bilder i förväg så bytet går mjukt
   sites.forEach((x) => { new Image().src = dir + x[1]; new Image().src = dir + x[2]; });
